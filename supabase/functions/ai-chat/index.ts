@@ -1,11 +1,21 @@
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
+
+// Input validation schema
+const requestSchema = z.object({
+  message: z.string().min(1, "Message cannot be empty").max(5000, "Message too long (max 5000 chars)").trim(),
+  conversationHistory: z.array(z.object({
+    role: z.enum(['user', 'assistant']),
+    content: z.string().max(10000)
+  })).max(50).optional()
+});
 
 const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
@@ -190,10 +200,29 @@ serve(async (req) => {
       throw new Error('Invalid user token');
     }
 
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
-    const { message, conversationHistory } = await req.json();
+    // Validate input
+    const body = await req.json();
+    const validationResult = requestSchema.safeParse(body);
+    
+    if (!validationResult.success) {
+      console.error('Validation failed:', validationResult.error.errors);
+      return new Response(
+        JSON.stringify({ 
+          error: 'Invalid input', 
+          details: validationResult.error.errors.map(e => e.message).join(', ')
+        }),
+        { 
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          status: 400 
+        }
+      );
+    }
+    
+    const { message, conversationHistory } = validationResult.data;
 
     console.log(`AI Chat request from user: ${user.id}, message: ${message.substring(0, 50)}...`);
+
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Fetch user's recent leads for context
     const { data: leads } = await supabase
