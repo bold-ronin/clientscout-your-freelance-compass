@@ -1,4 +1,5 @@
-# ClientScout: Your Freelance Compass
+<<<<<<< HEAD
+# Welcome to your Lovable project
 
 ## Project info
 
@@ -71,4 +72,6 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
-
+=======
+# clientscout-your-freelance-compass
+>>>>>>> 774930b48c5ecf420119e9d7981a0c62bf852299
