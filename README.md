@@ -1,0 +1,1 @@
+# clientscout-your-freelance-compass
