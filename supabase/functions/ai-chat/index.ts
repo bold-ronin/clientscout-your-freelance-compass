@@ -17,7 +17,7 @@ const requestSchema = z.object({
   })).max(50).optional()
 });
 
-const OPENROUTER_API_URL = 'https://groq.com';
+const OPENROUTER_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 // Model configurations - Groq Free Tier
 const MODELS = {
@@ -30,6 +30,7 @@ const MODELS = {
   // Fallback
   FALLBACK: 'llama-3.3-70b-versatile',
 };
+
 
 // Task types for routing
 type TaskType = 'SIMPLE' | 'REASONING';
