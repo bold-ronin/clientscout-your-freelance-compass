@@ -75,8 +75,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    let receivedAuthEvent = false;
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (!active) return;
+      receivedAuthEvent = true;
       setSession(nextSession);
       setUser(nextSession?.user ?? null);
       setLoading(false);
@@ -86,8 +88,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then(({ data: { session: currentSession }, error }) => {
         if (!active) return;
         if (error) console.error('[v0] Could not restore auth session:', error.message);
-        setSession(currentSession);
-        setUser(currentSession?.user ?? null);
+        if (!receivedAuthEvent) {
+          setSession(currentSession);
+          setUser(currentSession?.user ?? null);
+        }
       })
       .catch((error: unknown) => {
         if (active) console.error('[v0] Could not restore auth session:', getAuthErrorMessage(error));
