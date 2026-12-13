@@ -7,7 +7,6 @@ export interface AuthContextType {
   session: Session | null;
   loading: boolean;
   signInExistingUser: (email: string) => Promise<{ error: Error | null; isNewUser: boolean }>;
-  signUpNewUser: (email: string) => Promise<{ error: Error | null }>;
   signInWithGoogle: () => Promise<{ error: Error | null }>;
   verifyOtp: (email: string, token: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
@@ -15,120 +14,120 @@ export interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+export function getAuthErrorMessage(error: unknown) {
+  const authError = error as (Error & { status?: number; code?: string }) | null;
+  const message = authError?.message?.toLowerCase() ?? '';
+
+  if (authError?.status === 429 || /rate.?limit|too many requests|over_email_send_rate_limit/.test(message)) {
+    return 'Too many attempts. Wait a little before requesting another sign-in link.';
+  }
+  if (/email_not_confirmed|email not confirmed/.test(message)) {
+    return 'Confirm your email using the latest link we sent, then try again.';
+  }
+  if (/invalid login credentials|invalid email or password|user not found/.test(message)) {
+    return 'We could not sign you in with those details. Check your email and try again.';
+  }
+  if (error instanceof TypeError || /failed to fetch|networkerror|network request failed|enotfound|econn/.test(message)) {
+    return 'We could not reach the sign-in service. Check your connection and confirm the Supabase project is active and its URL is correct.';
+  }
+  if (/email_address_invalid|invalid email/.test(message)) {
+    return 'Enter a valid email address and try again.';
+  }
+  return 'Sign-in could not be completed right now. Please try again in a moment.';
+}
+
+function asError(error: unknown) {
+  return error instanceof Error ? error : new Error('Sign-in request failed');
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      setSession(session);
-      setUser(session?.user ?? null);
+    let active = true;
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (!active) return;
+      setSession(nextSession);
+      setUser(nextSession?.user ?? null);
       setLoading(false);
     });
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      setLoading(false);
-    });
+    void supabase.auth.getSession()
+      .then(({ data: { session: currentSession }, error }) => {
+        if (!active) return;
+        if (error) console.error('[v0] Could not restore auth session:', error.message);
+        setSession(currentSession);
+        setUser(currentSession?.user ?? null);
+      })
+      .catch((error: unknown) => {
+        if (active) console.error('[v0] Could not restore auth session:', getAuthErrorMessage(error));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
-  // Try to sign in existing user - returns isNewUser: true if user doesn't exist
   const signInExistingUser = async (email: string): Promise<{ error: Error | null; isNewUser: boolean }> => {
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: `${window.location.origin}/dashboard`,
-        shouldCreateUser: false,
-      },
-    });
-
-    console.log('signInExistingUser error:', error?.message);
-
-    // When shouldCreateUser is false and user doesn't exist, Supabase returns an error
-    if (error) {
-      const errorMessage = error.message.toLowerCase();
-      console.log('Error message (lowercase):', errorMessage);
-      
-      // These errors indicate user doesn't exist
-      if (
-        errorMessage.includes('signups not allowed') ||
-        errorMessage.includes('user not found') ||
-        errorMessage.includes('otp disabled') ||
-        errorMessage.includes('unable to validate') ||
-        errorMessage.includes('for this instance') ||
-        errorMessage.includes('not allowed for otp') ||
-        errorMessage.includes('no user found')
-      ) {
-        console.log('Detected as new user');
-        return { error: null, isNewUser: true };
-      }
-      return { error, isNewUser: false };
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: email.trim().toLowerCase(),
+        options: {
+          emailRedirectTo: import.meta.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ?? `${window.location.origin}/auth`,
+          shouldCreateUser: true,
+        },
+      });
+      return { error: error ?? null, isNewUser: false };
+    } catch (error) {
+      return { error: asError(error), isNewUser: false };
     }
-
-    console.log('Existing user - OTP sent');
-    return { error: null, isNewUser: false };
-  };
-
-  // Sign up new user (name will be collected after OTP verification)
-  const signUpNewUser = async (email: string): Promise<{ error: Error | null }> => {
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth`,
-        shouldCreateUser: true,
-      },
-    });
-
-    return { error };
   };
 
   const signInWithGoogle = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/dashboard`,
-      },
-    });
-    return { error };
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: import.meta.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ?? `${window.location.origin}/auth` },
+      });
+      return { error: error ?? null };
+    } catch (error) {
+      return { error: asError(error) };
+    }
   };
 
   const verifyOtp = async (email: string, token: string) => {
-    const { error } = await supabase.auth.verifyOtp({
-      email,
-      token,
-      type: 'email',
-    });
-    return { error };
+    try {
+      const { error } = await supabase.auth.verifyOtp({
+        email: email.trim().toLowerCase(),
+        token: token.trim(),
+        type: 'email',
+      });
+      return { error: error ?? null };
+    } catch (error) {
+      return { error: asError(error) };
+    }
   };
 
   const signOut = async () => {
     try {
-      await supabase.auth.signOut({ scope: 'local' });
-      setUser(null);
-      setSession(null);
+      const { error } = await supabase.auth.signOut({ scope: 'local' });
+      if (error) console.error('[v0] Sign-out request failed:', error.message);
     } catch (error) {
-      console.error('Sign out error:', error);
-      // Force clear state even on error
+      console.error('[v0] Sign-out request failed:', getAuthErrorMessage(error));
+    } finally {
       setUser(null);
       setSession(null);
     }
   };
 
   return (
-    <AuthContext.Provider value={{ 
-      user, 
-      session, 
-      loading, 
-      signInExistingUser, 
-      signUpNewUser, 
-      signInWithGoogle, 
-      verifyOtp, 
-      signOut 
-    }}>
+    <AuthContext.Provider value={{ user, session, loading, signInExistingUser, signInWithGoogle, verifyOtp, signOut }}>
       {children}
     </AuthContext.Provider>
   );
@@ -136,8 +135,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (context === undefined) throw new Error('useAuth must be used within an AuthProvider');
   return context;
 }

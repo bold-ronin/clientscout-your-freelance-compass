@@ -3,241 +3,164 @@ import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
-import { Search, Zap, Target, TrendingUp, ArrowRight, Loader2, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Search, ShieldCheck, Sparkles, Target, Zap } from 'lucide-react';
+
+const features = [
+  {
+    icon: Target,
+    title: 'A tighter match',
+    description: 'Surface work that fits your skills, rate, and the kind of clients you want to work with.',
+  },
+  {
+    icon: Sparkles,
+    title: 'A better first draft',
+    description: 'Turn a promising brief into a thoughtful proposal you can make your own.',
+  },
+  {
+    icon: Zap,
+    title: 'Less hunting, more doing',
+    description: 'Keep the opportunities worth your attention together in one focused workspace.',
+  },
+];
+
+const opportunities = [
+  { initials: 'NW', client: 'Northwind Studio', title: 'Brand identity for a climate tech launch', budget: '$2,400–3,200', score: '94%', source: 'Upwork' },
+  { initials: 'LF', client: 'Loom & Field', title: 'Product designer for a new creator tool', budget: '$85–110 / hr', score: '89%', source: 'Contra' },
+  { initials: 'AR', client: 'Aster Research', title: 'Landing page and conversion system', budget: '$1,800 fixed', score: '86%', source: 'Upwork' },
+];
 
 export default function Index() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!loading && user) {
-      navigate('/dashboard');
-    }
+    if (!loading && user) navigate('/dashboard');
   }, [user, loading, navigate]);
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    );
+    return <div className="flex min-h-screen items-center justify-center bg-background" aria-label="Loading ClientScout"><span className="size-8 animate-spin rounded-full border-2 border-primary border-r-transparent" /></div>;
   }
-
-  const features = [
-    {
-      icon: Zap,
-      title: 'AI-Powered Scanning',
-      description: 'Our AI agent continuously scans top freelance platforms to find opportunities that match your skills.',
-      delay: '0ms',
-    },
-    {
-      icon: Target,
-      title: 'Smart Matching',
-      description: 'Get a match score for each lead based on your keywords, preferred platforms, and budget range.',
-      delay: '150ms',
-    },
-    {
-      icon: TrendingUp,
-      title: 'Auto Proposals',
-      description: 'AI-generated proposals tailored to each job, ready to copy and submit in seconds.',
-      delay: '300ms',
-    },
-  ];
-
-  const benefits = [
-    'Scan Upwork, Fiverr & more',
-    'AI-generated proposals',
-    'Match scoring algorithm',
-    'Real-time notifications',
-  ];
 
   return (
     <>
       <Helmet>
-        <title>ClientScout - AI-Powered Freelance Lead Finder</title>
-        <meta name="description" content="Find high-quality freelance leads with AI. ClientScout scans platforms, matches opportunities to your skills, and generates personalized proposals automatically." />
+        <title>ClientScout — Find work that fits</title>
+        <meta name="description" content="Spend less time searching and more time doing your best freelance work. Discover well-matched leads and shape stronger proposals with ClientScout." />
+        <meta name="theme-color" content="#f5f7fa" />
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "ClientScout",
-            "applicationCategory": "BusinessApplication",
-            "description": "AI-powered freelance lead finder that scans platforms, matches opportunities, and generates proposals.",
-            "operatingSystem": "Web",
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "USD"
-            }
-          })}
+          {JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'ClientScout', applicationCategory: 'BusinessApplication', operatingSystem: 'Web' })}
         </script>
       </Helmet>
 
-      <div className="min-h-screen bg-background overflow-hidden">
-        {/* Animated background */}
-        <div className="fixed inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[100px] animate-float" />
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[80px] animate-float" style={{ animationDelay: '1.5s' }} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px]" />
-        </div>
-
-        {/* Header */}
-        <header className="relative z-10 container mx-auto px-4 py-6">
-          <nav className="flex items-center justify-between opacity-0 animate-fade-in-down" style={{ animationDelay: '100ms' }}>
-            <div className="flex items-center gap-3 group cursor-pointer">
-              <div className="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center transition-transform group-hover:scale-110 duration-300">
-                <Search className="w-5 h-5 text-primary-foreground" />
-              </div>
-              <span className="font-display font-bold text-xl">ClientScout</span>
-            </div>
-            
-            <div className="flex items-center gap-3">
-              <Button
-                onClick={() => navigate('/pricing')}
-                variant="ghost"
-                className="hidden sm:inline-flex"
-              >
-                Pricing
-              </Button>
-              <Button 
-                onClick={() => navigate('/auth')} 
-                variant="outline"
-                className="hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-              >
-                Sign In
-              </Button>
-            </div>
+      <div className="min-h-screen overflow-hidden bg-background text-foreground">
+        <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
+          <a href="/" className="flex items-center gap-3" aria-label="ClientScout home">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Search className="size-5" aria-hidden="true" /></span>
+            <span className="font-display text-lg font-bold tracking-tight">ClientScout</span>
+          </a>
+          <nav className="flex items-center gap-3" aria-label="Main navigation">
+            <a href="#how-it-works" className="hidden px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:inline-flex">How it works</a>
+            <Button variant="ghost" onClick={() => navigate('/pricing')}>Pricing</Button>
+            <Button variant="outline" onClick={() => navigate('/auth')}>Sign in</Button>
           </nav>
         </header>
 
-        {/* Hero */}
-        <main className="relative z-10">
-          <section className="container mx-auto px-4 py-16 md:py-28 text-center">
-            <div className="max-w-4xl mx-auto">
-              {/* Badge */}
-              <div 
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-sm text-primary mb-8 opacity-0 animate-scale-in"
-                style={{ animationDelay: '200ms' }}
-              >
-                <Zap className="w-4 h-4" />
-                <span>AI-Powered Lead Discovery</span>
+        <main>
+          <section className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+            <div className="max-w-2xl">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">
+                <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
+                Your freelance search, with better signal
               </div>
-
-              <h1 
-                className="text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-6 opacity-0 animate-fade-in-up"
-                style={{ animationDelay: '300ms' }}
-              >
-                Find{' '}
-                <span className="gradient-text">High-Quality</span>
-                <br />
-                Freelance Leads with AI
+              <h1 className="text-balance font-display text-5xl font-semibold leading-[1.06] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+                Find work that <span className="text-primary">fits.</span>
               </h1>
-              
-              <p 
-                className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto opacity-0 animate-fade-in-up"
-                style={{ animationDelay: '450ms' }}
-              >
-                ClientScout uses AI to scan freelance platforms, match opportunities to your skills, 
-                and generate personalized proposals—so you can focus on landing clients.
+              <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                Spend less time scrolling past the wrong projects. Scout relevant freelance leads and start each conversation with a stronger point of view.
               </p>
-
-              {/* CTA Buttons */}
-              <div 
-                className="flex flex-col sm:flex-row gap-4 justify-center mb-12 opacity-0 animate-fade-in-up"
-                style={{ animationDelay: '600ms' }}
-              >
-                <Button 
-                  size="lg" 
-                  className="gradient-primary text-lg h-14 px-8 group animate-pulse-glow"
-                  onClick={() => navigate('/auth')}
-                >
-                  Get Started Free
-                  <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button size="lg" className="h-12 px-6" onClick={() => navigate('/auth')}>
+                  Find your next client <ArrowRight className="ml-2 size-4" data-icon="inline-end" />
                 </Button>
-                <Button 
-                  size="lg" 
-                  variant="outline"
-                  className="text-lg h-14 px-8 hover:bg-secondary transition-all duration-300"
-                >
-                  Learn More
+                <Button size="lg" variant="outline" className="h-12 px-6" onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}>
+                  See how it works <ChevronRight className="ml-2 size-4" data-icon="inline-end" />
                 </Button>
               </div>
+              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-2"><Check className="size-4 text-primary" aria-hidden="true" /> Made for independent work</span>
+                <span className="inline-flex items-center gap-2"><ShieldCheck className="size-4 text-primary" aria-hidden="true" /> Your search stays yours</span>
+              </div>
+            </div>
 
-              {/* Benefits list */}
-              <div 
-                className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-muted-foreground opacity-0 animate-fade-in"
-                style={{ animationDelay: '750ms' }}
-              >
-                {benefits.map((benefit, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-success" />
-                    <span>{benefit}</span>
+            <div className="relative mx-auto w-full max-w-2xl lg:mx-0" aria-label="Preview of a ClientScout lead list">
+              <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_80px_-32px_hsl(var(--foreground)/0.25)]">
+                <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Your scout board</p>
+                    <h2 className="mt-1 font-display text-lg font-semibold">Good-fit opportunities</h2>
                   </div>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-foreground"><span className="size-1.5 rounded-full bg-primary" aria-hidden="true" /> Live scan</span>
+                </div>
+                <div className="flex items-center justify-between px-5 py-3 text-xs text-muted-foreground sm:px-6">
+                  <span>Matched to your profile</span><span>Sorted by fit</span>
+                </div>
+                <ul className="divide-y divide-border" aria-label="Sample freelance opportunities">
+                  {opportunities.map((item) => (
+                    <li key={item.client} className="flex items-start gap-3 px-5 py-4 transition-colors hover:bg-secondary/60 sm:gap-4 sm:px-6">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-xs font-semibold text-foreground">{item.initials}</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                          <p className="truncate text-xs font-medium text-muted-foreground">{item.client}</p><span className="text-muted-foreground/50" aria-hidden="true">·</span><p className="text-xs text-muted-foreground">{item.source}</p>
+                        </div>
+                        <p className="mt-1 line-clamp-2 text-sm font-semibold leading-snug">{item.title}</p>
+                        <p className="mt-1.5 text-xs text-muted-foreground">{item.budget}</p>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <span className="rounded-lg bg-primary/10 px-2 py-1 text-xs font-semibold text-primary">{item.score}</span>
+                        <p className="mt-2 text-[11px] text-muted-foreground">match</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex items-center justify-between border-t border-border bg-secondary/50 px-5 py-3.5 text-xs sm:px-6">
+                  <span className="text-muted-foreground">A shortlist, not another feed.</span>
+                  <span className="font-medium text-foreground">View all leads <ArrowRight className="ml-1 inline size-3.5" aria-hidden="true" /></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="how-it-works" className="border-y border-border bg-card/70">
+            <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-20">
+              <div className="mb-10 max-w-xl">
+                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">A calmer way to find clients</p>
+                <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Useful signal. Your next move.</h2>
+              </div>
+              <div className="grid gap-8 md:grid-cols-3 md:gap-10">
+                {features.map(({ icon: Icon, title, description }) => (
+                  <article key={title} className="border-t-2 border-primary/20 pt-5">
+                    <Icon className="size-5 text-primary" aria-hidden="true" />
+                    <h3 className="mt-4 font-display text-lg font-semibold">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                  </article>
                 ))}
               </div>
             </div>
           </section>
 
-          {/* Features */}
-          <section className="container mx-auto px-4 py-20" aria-labelledby="features-heading">
-            <h2 id="features-heading" className="sr-only">Features</h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              {features.map((feature, i) => (
-                <article
-                  key={i}
-                  className="glass rounded-2xl p-8 text-center opacity-0 animate-fade-in-up hover:scale-[1.02] transition-transform duration-300"
-                  style={{ animationDelay: feature.delay }}
-                >
-                  <div className="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-lg">
-                    <feature.icon className="w-8 h-8 text-primary-foreground" />
-                  </div>
-                  <h3 className="font-display font-semibold text-xl mb-3">{feature.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {feature.description}
-                  </p>
-                </article>
-              ))}
+          <section className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center md:py-16">
+            <div>
+              <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Make room for the work you want.</h2>
+              <p className="mt-2 text-muted-foreground">Start with a better shortlist. Take it from there.</p>
             </div>
-          </section>
-
-          {/* CTA Section */}
-          <section className="container mx-auto px-4 py-20">
-            <div 
-              className="glass rounded-3xl p-12 md:p-16 text-center max-w-3xl mx-auto opacity-0 animate-scale-in relative overflow-hidden"
-              style={{ animationDelay: '200ms' }}
-            >
-              {/* Decorative elements */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl" />
-              <div className="absolute bottom-0 left-0 w-24 h-24 bg-accent/10 rounded-full blur-xl" />
-              
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4 relative">
-                Ready to Find Better Clients?
-              </h2>
-              <p className="text-muted-foreground text-lg mb-8 relative">
-                Join thousands of freelancers using ClientScout to land high-quality projects.
-              </p>
-              <Button 
-                size="lg" 
-                className="gradient-primary text-lg h-14 px-10 group relative"
-                onClick={() => navigate('/auth')}
-              >
-                Start Free Today
-                <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </div>
+            <Button size="lg" className="h-12 px-6" onClick={() => navigate('/auth')}>Get started <ArrowRight className="ml-2 size-4" data-icon="inline-end" /></Button>
           </section>
         </main>
 
-        {/* Footer */}
-        <footer className="relative z-10 container mx-auto px-4 py-8 border-t border-border/50">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 gradient-primary rounded-lg flex items-center justify-center">
-                <Search className="w-3 h-3 text-primary-foreground" />
-              </div>
-              <span className="font-medium">ClientScout</span>
-            </div>
-            <p>© {new Date().getFullYear()} ClientScout. All rights reserved.</p>
+        <footer className="border-t border-border">
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <span className="font-display font-semibold text-foreground">ClientScout</span>
+            <span>© {new Date().getFullYear()} ClientScout. All rights reserved.</span>
           </div>
         </footer>
       </div>
