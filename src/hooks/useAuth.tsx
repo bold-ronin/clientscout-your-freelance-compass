@@ -15,8 +15,14 @@ export interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function getAuthErrorMessage(error: unknown) {
-  const authError = error as (Error & { status?: number; code?: string }) | null;
-  const message = authError?.message?.toLowerCase() ?? '';
+  const authError = error as (Error & { status?: number; code?: string; cause?: unknown }) | null;
+  const cause = authError?.cause && typeof authError.cause === 'object'
+    ? authError.cause as { message?: unknown; code?: unknown; name?: unknown }
+    : null;
+  const message = [authError?.message, authError?.code, authError?.name, cause?.message, cause?.code, cause?.name]
+    .filter((detail): detail is string => typeof detail === 'string')
+    .join(' ')
+    .toLowerCase();
 
   if (authError?.status === 429 || /rate.?limit|too many requests|over_email_send_rate_limit/.test(message)) {
     return 'Too many attempts. Wait a little before requesting another sign-in link.';
@@ -27,7 +33,7 @@ export function getAuthErrorMessage(error: unknown) {
   if (/invalid login credentials|invalid email or password|user not found/.test(message)) {
     return 'We could not sign you in with those details. Check your email and try again.';
   }
-  if (error instanceof TypeError || /failed to fetch|networkerror|network request failed|enotfound|econn/.test(message)) {
+  if (error instanceof TypeError || /failed to fetch|typeerror|fetcherror|networkerror|network request failed|enotfound|econn|internetdisconnected/.test(message)) {
     return 'We could not reach the sign-in service. Check your connection and confirm the Supabase project is active and its URL is correct.';
   }
   if (/email_address_invalid|invalid email/.test(message)) {
@@ -37,7 +43,29 @@ export function getAuthErrorMessage(error: unknown) {
 }
 
 function asError(error: unknown) {
-  return error instanceof Error ? error : new Error('Sign-in request failed');
+  if (error instanceof Error) return error;
+  if (typeof error === 'string') return new Error(error);
+
+  if (error && typeof error === 'object') {
+    const value = error as {
+      name?: unknown;
+      message?: unknown;
+      status?: unknown;
+      code?: unknown;
+      cause?: unknown;
+    };
+    const cause = value.cause && typeof value.cause === 'object'
+      ? value.cause as { message?: unknown; code?: unknown; name?: unknown }
+      : null;
+    const details = [value.name, value.message, cause?.name, cause?.message, value.code, cause?.code]
+      .filter((detail): detail is string => typeof detail === 'string' && detail.length > 0);
+    const normalized = new Error(details.join(' ') || 'Sign-in request failed');
+    if (typeof value.name === 'string') normalized.name = value.name;
+    if (typeof value.status === 'number') Object.assign(normalized, { status: value.status });
+    return normalized;
+  }
+
+  return new Error('Sign-in request failed');
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
