@@ -17,18 +17,18 @@ const requestSchema = z.object({
   })).max(50).optional()
 });
 
-const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+const OPENROUTER_API_URL = 'https://groq.com';
 
-// Model configurations - Hybrid Strategy 2025
+// Model configurations - Groq Free Tier
 const MODELS = {
-  // Default - Fast & cheap for basic chat
-  DEFAULT: 'google/gemini-2.0-flash-lite-001',
+  // Default - Fast & lightweight for basic chat
+  DEFAULT: 'llama-3.1-8b-instant',
   // Formatter - Clean, user-friendly formatting
-  FORMATTER: 'google/gemini-2.0-flash-001',
+  FORMATTER: 'llama-3.3-70b-versatile',
   // Reasoner - Deep strategy and reasoning (used internally)
-  REASONER: 'deepseek/deepseek-r1',
+  REASONER: 'openai/gpt-oss-120b',
   // Fallback
-  FALLBACK: 'meta-llama/llama-3.3-70b-instruct',
+  FALLBACK: 'llama-3.3-70b-versatile',
 };
 
 // Task types for routing
