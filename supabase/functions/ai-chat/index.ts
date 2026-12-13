@@ -19,17 +19,18 @@ const requestSchema = z.object({
 
 const OPENROUTER_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
-// Model configurations - Groq Free Tier
+// Model configurations - Groq Free/Self-Serve Tier
 const MODELS = {
-  // Default - Fast & lightweight for basic chat
-  DEFAULT: 'llama-3.1-8b-instant',
+  // Default - Ultra-fast (1000 t/s) for basic chat
+  DEFAULT: 'openai/gpt-oss-20b',
   // Formatter - Clean, user-friendly formatting
-  FORMATTER: 'llama-3.3-70b-versatile',
+  FORMATTER: 'openai/gpt-oss-120b',
   // Reasoner - Deep strategy and reasoning (used internally)
   REASONER: 'openai/gpt-oss-120b',
   // Fallback
-  FALLBACK: 'llama-3.3-70b-versatile',
+  FALLBACK: 'openai/gpt-oss-20b',
 };
+
 
 
 // Task types for routing
@@ -98,10 +99,8 @@ async function callAI(
   const response = await fetch(OPENROUTER_API_URL, {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${apiKey}`,
+      'Authorization': `Bearer ${apiKey.trim()}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://leadflow.lovable.app',
-      'X-Title': 'LeadFlow AI Assistant',
     },
     body: JSON.stringify({
       model,
@@ -114,6 +113,7 @@ async function callAI(
       stream: false,
     }),
   });
+
 
   if (!response.ok) {
     const errorText = await response.text();
@@ -133,13 +133,11 @@ async function streamAI(
   messages: Array<{role: string, content: string}>,
   temperature: number = 0.7
 ): Promise<Response> {
-  const response = await fetch(OPENROUTER_API_URL, {
+    const response = await fetch(OPENROUTER_API_URL, {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${apiKey}`,
+      'Authorization': `Bearer ${apiKey.trim()}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://leadflow.lovable.app',
-      'X-Title': 'LeadFlow AI Assistant',
     },
     body: JSON.stringify({
       model,
@@ -153,8 +151,11 @@ async function streamAI(
     }),
   });
 
+
   if (!response.ok) {
-    throw new Error(`Stream failed: ${response.status}`);
+    const errText = await response.text();
+    console.error(`Groq stream error (${model}):`, response.status, errText);
+    throw new Error(`Stream failed: ${response.status} - ${errText}`);
   }
 
   return response;
