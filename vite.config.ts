@@ -8,8 +8,10 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    allowedHosts: ["sb-20dfowwflgnp.vercel.run"],
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  envPrefix: ["VITE_", "NEXT_PUBLIC_"],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

@@ -53,6 +53,7 @@ export default function Dashboard() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [allLeads, setAllLeads] = useState<Lead[]>([]);
   const [leadsLoading, setLeadsLoading] = useState(true);
+  const [leadsError, setLeadsError] = useState('');
   const [agentStatus, setAgentStatus] = useState<'idle' | 'running'>('idle');
   const [lastRun, setLastRun] = useState<AgentRun | null>(null);
   const [isRunningAgent, setIsRunningAgent] = useState(false);
@@ -72,6 +73,7 @@ export default function Dashboard() {
   }, [user]);
 
   const fetchLeads = async () => {
+    setLeadsError('');
     try {
       const { data, error } = await supabase
         .from('leads')
@@ -81,8 +83,9 @@ export default function Dashboard() {
       if (error) throw error;
       setAllLeads(data || []);
       setLeads(data?.slice(0, LEADS_PER_PAGE) || []);
-    } catch (error: any) {
-      console.error('Error fetching leads:', error);
+    } catch (error: unknown) {
+      console.error('[v0] Could not load leads:', error);
+      setLeadsError('We could not load your leads. Check your connection and try again.');
     } finally {
       setLeadsLoading(false);
     }
@@ -112,6 +115,7 @@ export default function Dashboard() {
     setIsRunningAgent(true);
     setAgentStatus('running');
 
+    let runId: string | null = null;
     try {
       // Create agent run record
       const { data: runData, error: runError } = await supabase
@@ -125,6 +129,7 @@ export default function Dashboard() {
         .single();
 
       if (runError) throw runError;
+      runId = runData.id;
 
       // Call the edge function
       const { data, error } = await supabase.functions.invoke('run-agent');
@@ -132,22 +137,33 @@ export default function Dashboard() {
       if (error) throw error;
 
       // Update agent run record
-      await supabase
+      const { error: completionError } = await supabase
         .from('agent_runs')
         .update({
           status: 'completed',
           completed_at: new Date().toISOString(),
           leads_found: data?.leads_count || 0,
         })
-        .eq('id', runData.id);
+        .eq('id', runId);
+      if (completionError) throw completionError;
 
       toast.success(`Found ${data?.leads_count || 0} new leads!`);
       fetchLeads();
       fetchAgentStatus();
-    } catch (error: any) {
-      toast.error(error.message || 'Failed to run AI agent');
-      
-      // Update status to failed if we have a run ID
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Failed to run AI agent';
+      if (runId) {
+        try {
+          const { error: statusError } = await supabase
+            .from('agent_runs')
+            .update({ status: 'failed', completed_at: new Date().toISOString() })
+            .eq('id', runId);
+          if (statusError) console.error('[v0] Could not mark agent run as failed:', statusError.message);
+        } catch (statusError) {
+          console.error('[v0] Could not mark agent run as failed:', statusError);
+        }
+      }
+      toast.error(message);
       setAgentStatus('idle');
     } finally {
       setIsRunningAgent(false);
@@ -331,6 +347,11 @@ export default function Dashboard() {
                     <Skeleton className="h-12 w-12 rounded-full" />
                   </div>
                 ))}
+              </div>
+            ) : leadsError ? (
+              <div className="flex flex-col items-center gap-3 py-12 text-center" role="alert">
+                <p className="max-w-md text-sm text-muted-foreground">{leadsError}</p>
+                <Button variant="outline" size="sm" onClick={fetchLeads}>Try again</Button>
               </div>
             ) : allLeads.length === 0 ? (
               <div className="text-center py-12">
