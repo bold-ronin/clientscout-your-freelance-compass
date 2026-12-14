@@ -7,16 +7,17 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const FIRECRAWL_API_URL = 'https://api.firecrawl.dev/v1';
+const OPENROUTER_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const FIRECRAWL_API_URL = 'https://api.firecrawl.dev/v2';
 
-// Pro 2025 Multi-Model Strategy
+// Groq Self-Serve Multi-Model Strategy
 const MODELS = {
-  SUMMARIZER: 'google/gemini-2.0-flash-lite-001',
-  SCORER: 'deepseek/deepseek-r1',
-  WRITER: 'google/gemini-2.0-flash-001',
-  FALLBACK: 'meta-llama/llama-3.3-70b-instruct',
+  SUMMARIZER: 'openai/gpt-oss-20b',
+  SCORER: 'openai/gpt-oss-120b',
+  WRITER: 'openai/gpt-oss-120b',
+  FALLBACK: 'openai/gpt-oss-20b',
 };
+
 
 // Real job board URLs to scrape
 const JOB_SOURCES: Record<string, string[]> = {
@@ -41,15 +42,13 @@ const JOB_SOURCES: Record<string, string[]> = {
   ],
 };
 
-// Call OpenRouter with a specific model
+// Call Groq with a specific model
 async function callAI(apiKey: string, model: string, systemPrompt: string, userPrompt: string, temperature = 0.7): Promise<string> {
   const response = await fetch(OPENROUTER_API_URL, {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${apiKey}`,
+      'Authorization': `Bearer ${apiKey.trim()}`,
       'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://leadflow.lovable.app',
-      'X-Title': 'LeadFlow Agent',
     },
     body: JSON.stringify({
       model,
@@ -67,10 +66,8 @@ async function callAI(apiKey: string, model: string, systemPrompt: string, userP
     const fallbackResponse = await fetch(OPENROUTER_API_URL, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${apiKey}`,
+        'Authorization': `Bearer ${apiKey.trim()}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://leadflow.lovable.app',
-        'X-Title': 'LeadFlow Agent',
       },
       body: JSON.stringify({
         model: MODELS.FALLBACK,
@@ -84,7 +81,8 @@ async function callAI(apiKey: string, model: string, systemPrompt: string, userP
     });
     
     if (!fallbackResponse.ok) {
-      throw new Error(`AI API error: ${fallbackResponse.status}`);
+      const errText = await fallbackResponse.text();
+      throw new Error(`AI API error: ${fallbackResponse.status} - ${errText}`);
     }
     const fallbackData = await fallbackResponse.json();
     return fallbackData.choices[0].message.content;
@@ -93,6 +91,7 @@ async function callAI(apiKey: string, model: string, systemPrompt: string, userP
   const data = await response.json();
   return data.choices[0].message.content;
 }
+
 
 // Step 1: Scrape real job listings using Firecrawl
 async function scrapeRealJobs(firecrawlKey: string, keywords: string[], platforms: string[]): Promise<any[]> {
@@ -129,10 +128,14 @@ async function scrapeRealJobs(firecrawlKey: string, keywords: string[], platform
       }
 
       const searchData = await searchResponse.json();
-      console.log(`Found ${searchData.data?.length || 0} results for "${query}"`);
+      const resultsList = Array.isArray(searchData.data)
+        ? searchData.data
+        : (searchData.data?.web || []);
+      console.log(`Found ${resultsList.length} results for "${query}"`);
       
-      if (searchData.data) {
-        for (const result of searchData.data) {
+      if (resultsList.length > 0) {
+        for (const result of resultsList) {
+
           // Determine platform from URL
           let platform = 'Web';
           const url = result.url?.toLowerCase() || '';
@@ -449,6 +452,29 @@ serve(async (req) => {
 
     console.log('User settings:', { keywords, platforms, minBudget, maxBudget });
 
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('plan')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+    const isPro = profile?.plan === 'pro' || user.email === 'naol662@gmail.com';
+    const scansToday = settings?.last_scan_date === today ? (settings?.daily_scans_count || 0) : 0;
+    const DAILY_FREE_LIMIT = 2;
+
+        if (!isPro && scansToday >= DAILY_FREE_LIMIT) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          error: `You've used all ${DAILY_FREE_LIMIT} free scans for today. Upgrade to Pro for unlimited scans!`,
+          upgrade_required: true,
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200 }
+      );
+    }
+
+
     // STEP 1: Scrape real job listings with Firecrawl
     const scrapedData = await scrapeRealJobs(firecrawlKey, keywords, platforms);
     console.log(`Scraped ${scrapedData.length} sources`);
@@ -501,6 +527,17 @@ serve(async (req) => {
 
       console.log(`Inserted ${leadsToInsert.length} REAL leads`);
     }
+
+await supabase
+  .from('user_settings')
+  .upsert(
+    {
+      user_id: user.id,
+      daily_scans_count: scansToday + 1,
+      last_scan_date: today,
+    },
+    { onConflict: 'user_id' }
+  );
 
     return new Response(
       JSON.stringify({ 
