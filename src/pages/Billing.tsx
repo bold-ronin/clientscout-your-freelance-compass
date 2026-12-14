@@ -29,7 +29,7 @@ const plans = [
   },
   {
     name: 'Pro',
-    price: '$29',
+    price: '$19',
     period: 'per month',
     description: 'For serious freelancers',
     features: [
