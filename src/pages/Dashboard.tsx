@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { CircularProgress } from '@/components/ui/circular-progress';
+import { UpgradeModal } from '@/components/UpgradeModal';
 import { toast } from 'sonner';
 import {
   TrendingUp,
@@ -58,6 +59,9 @@ export default function Dashboard() {
   const [lastRun, setLastRun] = useState<AgentRun | null>(null);
   const [isRunningAgent, setIsRunningAgent] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const [upgradeMessage, setUpgradeMessage] = useState<string>();
+
 
   useEffect(() => {
     if (!loading && !user) {
@@ -135,6 +139,21 @@ export default function Dashboard() {
       const { data, error } = await supabase.functions.invoke('run-agent');
       
       if (error) throw error;
+      
+      if (data?.upgrade_required) {
+        await supabase
+          .from('agent_runs')
+          .update({
+            status: 'completed',
+            completed_at: new Date().toISOString(),
+            leads_found: 0,
+          })
+          .eq('id', runId);
+
+        setUpgradeMessage(data.error);
+        setShowUpgradeModal(true);
+        return;
+      }
 
       // Update agent run record
       const { error: completionError } = await supabase
@@ -463,6 +482,11 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+          <UpgradeModal
+      open={showUpgradeModal}
+      onOpenChange={setShowUpgradeModal}
+      message={upgradeMessage}
+    />
     </DashboardLayout>
   );
 }
