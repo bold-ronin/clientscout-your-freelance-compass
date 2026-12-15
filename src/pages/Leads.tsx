@@ -87,15 +87,8 @@ export default function Leads() {
     return 'bg-muted text-muted-foreground';
   };
 
-  const getPlatformColor = (platform: string) => {
-    const colors: Record<string, string> = {
-      upwork: 'bg-green-500/10 text-green-600 border-green-500/20',
-      fiverr: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20',
-      freelancer: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
-      toptal: 'bg-purple-500/10 text-purple-600 border-purple-500/20',
-    };
-    return colors[platform.toLowerCase()] || 'bg-muted text-muted-foreground';
-  };
+  const getPlatformColor = (_platform: string) =>
+    'border-border bg-secondary text-secondary-foreground';
 
   // Get unique platforms for filter
   const platforms = [...new Set(leads.map((l) => l.platform))];

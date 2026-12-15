@@ -241,7 +241,7 @@ export default function Dashboard() {
           <Button
             onClick={runAIAgent}
             disabled={isRunningAgent}
-            className="h-11 w-full px-6 font-medium glow sm:w-auto"
+            className="h-10 w-full px-5 font-medium sm:w-auto"
           >
             {isRunningAgent ? (
               <>
@@ -258,7 +258,7 @@ export default function Dashboard() {
         </div>
 
         {/* Agent Status Card */}
-        <div className="glass rounded-2xl p-5">
+        <div className="glass rounded-xl p-4 sm:p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-center gap-4">
               <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
@@ -289,7 +289,7 @@ export default function Dashboard() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="glass rounded-2xl p-5">
+          <div className="glass rounded-xl p-4 sm:p-5">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                 <Target className="w-5 h-5 text-primary" />
@@ -299,7 +299,7 @@ export default function Dashboard() {
             <p className="text-sm text-muted-foreground mt-1">Total Leads</p>
           </div>
 
-          <div className="glass rounded-2xl p-5">
+          <div className="glass rounded-xl p-4 sm:p-5">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-success/10 flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-success" />
@@ -312,7 +312,7 @@ export default function Dashboard() {
             <p className="text-sm text-muted-foreground mt-1">High Match (80%+)</p>
           </div>
 
-          <div className="glass rounded-2xl p-5">
+          <div className="glass rounded-xl p-4 sm:p-5">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
                 <Clock className="w-5 h-5 text-accent" />
@@ -326,7 +326,7 @@ export default function Dashboard() {
           </div>
 
           <Link to="/chat" className="block group">
-            <div className="glass rounded-2xl p-5 h-full hover:border-primary/30 transition-all">
+            <div className="glass rounded-xl p-4 sm:p-5 h-full hover:border-white/20 transition-colors">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                   <MessageSquare className="w-5 h-5 text-primary" />
@@ -340,7 +340,7 @@ export default function Dashboard() {
         </div>
 
         {/* Recent Leads */}
-        <div className="glass rounded-2xl overflow-hidden">
+        <div className="glass rounded-xl overflow-hidden">
           <div className="flex items-center justify-between p-5 border-b border-white/[0.06]">
             <div>
               <h2 className="text-lg font-semibold">Recent Leads</h2>
@@ -396,7 +396,7 @@ export default function Dashboard() {
                         className="group flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300"
                       >
                         {/* Platform */}
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-lg border border-border bg-secondary flex items-center justify-center shrink-0">
                           <span className="text-sm font-bold text-foreground/80">
                             {lead.platform.slice(0, 2).toUpperCase()}
                           </span>
