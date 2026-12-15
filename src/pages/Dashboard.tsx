@@ -326,7 +326,7 @@ export default function Dashboard() {
           </div>
 
           <Link to="/chat" className="block group">
-            <div className="glass rounded-xl p-4 sm:p-5 h-full hover:border-white/20 transition-colors">
+            <div className="glass h-full rounded-xl p-4 transition-colors sm:p-5">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                   <MessageSquare className="w-5 h-5 text-primary" />
@@ -341,7 +341,7 @@ export default function Dashboard() {
 
         {/* Recent Leads */}
         <div className="glass rounded-xl overflow-hidden">
-          <div className="flex items-center justify-between p-5 border-b border-white/[0.06]">
+          <div className="flex items-center justify-between border-b border-border p-5">
             <div>
               <h2 className="text-lg font-semibold">Recent Leads</h2>
               <p className="text-sm text-muted-foreground">Latest opportunities found</p>
@@ -358,7 +358,7 @@ export default function Dashboard() {
             {leadsLoading ? (
               <div className="space-y-3">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.02]">
+                  <div key={i} className="flex items-center gap-4 rounded-xl border border-border bg-secondary p-4">
                     <Skeleton className="h-12 w-12 rounded-xl" />
                     <div className="flex-1">
                       <Skeleton className="h-4 w-2/3 mb-2" />
@@ -393,7 +393,7 @@ export default function Dashboard() {
                       <Link
                         key={lead.id}
                         to={`/leads/${lead.id}`}
-                        className="group flex items-center gap-4 p-4 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300"
+                        className="group flex items-center gap-4 rounded-xl border border-border bg-secondary p-4 transition-colors hover:border-foreground/20 hover:bg-muted"
                       >
                         {/* Platform */}
                         <div className="w-10 h-10 rounded-lg border border-border bg-secondary flex items-center justify-center shrink-0">
@@ -432,7 +432,7 @@ export default function Dashboard() {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                  <div className="flex items-center justify-between pt-4 mt-4 border-t border-white/[0.06]">
+                  <div className="flex items-center justify-between mt-4 border-t border-border pt-4">
                     <Button
                       variant="ghost"
                       size="sm"
@@ -453,7 +453,7 @@ export default function Dashboard() {
                             "w-8 h-8 rounded-lg text-sm font-medium transition-colors",
                             page === currentPage
                               ? "bg-primary text-primary-foreground"
-                              : "text-muted-foreground hover:bg-white/[0.06] hover:text-foreground"
+                              : "text-muted-foreground hover:bg-muted hover:text-foreground"
                           )}
                         >
                           {page}
