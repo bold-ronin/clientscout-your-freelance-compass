@@ -10,8 +10,7 @@ import { toast } from 'sonner';
 import { Loader2, CreditCard, Check, Sparkles, Zap, Shield } from 'lucide-react';
 
 interface Profile {
-  subscription_plan: string;
-  subscription_status: string;
+  plan: string | null;
 }
 
 const plans = [
@@ -61,11 +60,11 @@ export default function Billing() {
     }
   }, [user]);
 
-  const fetchProfile = async () => {
+   const fetchProfile = async () => {
     try {
       const { data, error } = await supabase
         .from('profiles')
-        .select('subscription_plan, subscription_status')
+        .select('plan')
         .eq('id', user?.id)
         .maybeSingle();
 
@@ -78,8 +77,19 @@ export default function Billing() {
     }
   };
 
+   const CHECKOUT_URL = import.meta.env.VITE_CHECKOUT_URL || '';
+
   const handleUpgrade = () => {
-    toast.info('Billing integration coming soon!');
+    if (!user) return;
+    if (!CHECKOUT_URL) {
+      toast.error('Checkout link not configured yet. Add VITE_CHECKOUT_URL in Vercel.');
+      return;
+    }
+
+    const checkout = new URL(CHECKOUT_URL);
+    checkout.searchParams.set('checkout[email]', user.email || '');
+    checkout.searchParams.set('checkout[custom][user_id]', user.id);
+    window.open(checkout.toString(), '_blank', 'noopener,noreferrer');
   };
 
   if (loading || profileLoading) {
@@ -92,7 +102,8 @@ export default function Billing() {
     );
   }
 
-  const currentPlan = profile?.subscription_plan || 'free';
+  const currentPlan = profile?.plan || 'free';
+
 
   return (
     <DashboardLayout>
