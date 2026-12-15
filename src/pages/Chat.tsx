@@ -363,7 +363,7 @@ export default function Chat() {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) {
       e.preventDefault();
       sendMessage();
     }
@@ -381,7 +381,7 @@ export default function Chat() {
 
   return (
     <DashboardLayout>
-      <div className="h-[calc(100vh-2rem)] lg:h-[calc(100vh-4rem)] -m-4 lg:-m-8 flex flex-col relative" style={{ overflow: 'hidden', overflowX: 'hidden' }}>
+      <div className="relative -m-4 flex h-[calc(100dvh-4rem)] flex-col overflow-hidden lg:-m-8 lg:h-[calc(100dvh-4rem)]">
         {/* Top Right Actions */}
         <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
           <Button

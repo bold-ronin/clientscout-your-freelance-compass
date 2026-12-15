@@ -87,15 +87,8 @@ export default function Leads() {
     return 'bg-muted text-muted-foreground';
   };
 
-  const getPlatformColor = (platform: string) => {
-    const colors: Record<string, string> = {
-      upwork: 'bg-green-500/10 text-green-600 border-green-500/20',
-      fiverr: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20',
-      freelancer: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
-      toptal: 'bg-purple-500/10 text-purple-600 border-purple-500/20',
-    };
-    return colors[platform.toLowerCase()] || 'bg-muted text-muted-foreground';
-  };
+  const getPlatformColor = (_platform: string) =>
+    'border-border bg-secondary text-secondary-foreground';
 
   // Get unique platforms for filter
   const platforms = [...new Set(leads.map((l) => l.platform))];
@@ -129,9 +122,19 @@ export default function Leads() {
     <DashboardLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div>
-          <h1 className="text-3xl font-display font-bold">Leads</h1>
-          <p className="text-muted-foreground mt-1">All your matched opportunities in one place</p>
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow">Your opportunity pipeline</p>
+            <h1 className="page-heading mt-2">Leads</h1>
+            <p className="mt-2 text-muted-foreground">All your matched opportunities in one place</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="glass rounded-2xl p-4"><p className="text-xs text-muted-foreground">Total opportunities</p><p className="mt-2 font-display text-2xl font-semibold">{leads.length}</p></div>
+          <div className="glass rounded-2xl p-4"><p className="text-xs text-muted-foreground">Strong matches</p><p className="mt-2 font-display text-2xl font-semibold">{leads.filter((lead) => lead.match_score >= 80).length}</p></div>
+          <div className="glass rounded-2xl p-4"><p className="text-xs text-muted-foreground">Saved for later</p><p className="mt-2 font-display text-2xl font-semibold">{leads.filter((lead) => lead.status === 'saved').length}</p></div>
+          <div className="glass rounded-2xl p-4"><p className="text-xs text-muted-foreground">New this week</p><p className="mt-2 font-display text-2xl font-semibold">{leads.filter((lead) => new Date(lead.created_at).getTime() >= Date.now() - 7 * 24 * 60 * 60 * 1000).length}</p></div>
         </div>
 
         {/* Filters */}
@@ -199,7 +202,23 @@ export default function Leads() {
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <>
+            <div className="grid gap-3 p-3 md:hidden">
+              {filteredLeads.map((lead) => (
+                <button key={lead.id} type="button" onClick={() => navigate(`/leads/${lead.id}`)} className="glass rounded-2xl p-4 text-left transition-colors hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <div className="flex items-start justify-between gap-3">
+                    <Badge variant="outline" className={getPlatformColor(lead.platform)}>{lead.platform}</Badge>
+                    <Badge className={getMatchScoreColor(lead.match_score)}>{lead.match_score}% match</Badge>
+                  </div>
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed">{lead.description}</p>
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/60 pt-3 text-xs text-muted-foreground">
+                    <span className="truncate">{lead.budget || 'Budget not listed'}</span>
+                    <span className="shrink-0">{new Date(lead.created_at).toLocaleDateString()}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto md:block">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -260,6 +279,7 @@ export default function Leads() {
                 </TableBody>
               </Table>
             </div>
+            </>
           )}
         </Card>
       </div>

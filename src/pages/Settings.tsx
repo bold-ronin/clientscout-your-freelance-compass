@@ -162,14 +162,15 @@ export default function Settings() {
 
   return (
     <DashboardLayout>
-      <div className="max-w-2xl mx-auto space-y-6">
+      <div className="mx-auto max-w-3xl space-y-6 sm:space-y-8">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-3xl font-display font-bold">Settings</h1>
-            <p className="text-muted-foreground mt-1">Configure your lead matching preferences</p>
+            <p className="eyebrow">Make ClientScout yours</p>
+            <h1 className="page-heading mt-2">Settings</h1>
+            <p className="mt-2 text-muted-foreground">Tune the signals that shape your lead recommendations.</p>
           </div>
-          <Button onClick={saveSettings} disabled={isSaving} className="gradient-primary">
+          <Button onClick={saveSettings} disabled={isSaving} className="w-full gradient-primary sm:w-auto">
             {isSaving ? (
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
             ) : (
@@ -193,7 +194,7 @@ export default function Settings() {
                 placeholder="e.g. React, Node.js, UI/UX"
                 value={newKeyword}
                 onChange={(e) => setNewKeyword(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && addKeyword()}
+                onKeyDown={(e) => e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229 && addKeyword()}
               />
               <Button onClick={addKeyword} variant="secondary">
                 <Plus className="w-4 h-4" />

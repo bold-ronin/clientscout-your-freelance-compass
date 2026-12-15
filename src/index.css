@@ -1,99 +1,51 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 216 33% 97%;
-    --foreground: 221 39% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 221 39% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 221 39% 11%;
-    --primary: 225 76% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 216 28% 94%;
-    --secondary-foreground: 221 39% 11%;
-    --muted: 216 28% 94%;
-    --muted-foreground: 218 14% 43%;
-    --accent: 225 76% 53%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 68% 49%;
-    --destructive-foreground: 0 0% 100%;
-    --success: 145 55% 35%;
-    --success-foreground: 0 0% 100%;
-    --warning: 35 80% 43%;
-    --warning-foreground: 0 0% 100%;
-    --border: 216 19% 88%;
-    --input: 216 19% 88%;
-    --ring: 225 76% 53%;
-    --radius: 0.875rem;
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 221 39% 11%;
-    --sidebar-primary: 225 76% 53%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 216 28% 94%;
-    --sidebar-accent-foreground: 221 39% 11%;
-    --sidebar-border: 216 19% 88%;
-    --sidebar-ring: 225 76% 53%;
-    --font-sans: 'DM Sans', system-ui, sans-serif;
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-  }
-
-  .dark {
-    --background: 222 24% 10%;
-    --foreground: 210 20% 96%;
-    --card: 222 21% 13%;
-    --card-foreground: 210 20% 96%;
-    --popover: 222 21% 13%;
-    --popover-foreground: 210 20% 96%;
-    --primary: 224 82% 69%;
-    --primary-foreground: 222 24% 10%;
-    --secondary: 222 17% 17%;
-    --secondary-foreground: 210 20% 96%;
-    --muted: 222 17% 17%;
-    --muted-foreground: 216 12% 67%;
-    --accent: 224 82% 69%;
-    --accent-foreground: 222 24% 10%;
-    --destructive: 0 62% 56%;
-    --destructive-foreground: 0 0% 100%;
-    --success: 145 46% 47%;
-    --success-foreground: 0 0% 100%;
-    --warning: 35 82% 58%;
-    --warning-foreground: 222 24% 10%;
-    --border: 222 14% 23%;
-    --input: 222 14% 23%;
-    --ring: 224 82% 69%;
-    --sidebar-background: 222 24% 10%;
-    --sidebar-foreground: 210 20% 96%;
-    --sidebar-primary: 224 82% 69%;
-    --sidebar-primary-foreground: 222 24% 10%;
-    --sidebar-accent: 222 17% 17%;
-    --sidebar-accent-foreground: 210 20% 96%;
-    --sidebar-border: 222 14% 23%;
-    --sidebar-ring: 224 82% 69%;
+  :root, .dark {
+    color-scheme: dark;
+    --background: 240 6% 4%; --foreground: 0 0% 98%;
+    --card: 240 4% 7%; --card-foreground: 0 0% 98%;
+    --popover: 240 4% 7%; --popover-foreground: 0 0% 98%;
+    --primary: 217 91% 70%; --primary-foreground: 240 6% 4%;
+    --secondary: 240 4% 11%; --secondary-foreground: 0 0% 98%;
+    --muted: 240 4% 11%; --muted-foreground: 240 5% 64%;
+    --accent: 217 91% 70%; --accent-foreground: 240 6% 4%;
+    --destructive: 0 0% 72%; --destructive-foreground: 240 6% 4%;
+    --success: 217 91% 70%; --success-foreground: 240 6% 4%;
+    --warning: 217 91% 70%; --warning-foreground: 240 6% 4%;
+    --border: 0 0% 100% / 0.1; --input: 0 0% 100% / 0.12; --ring: 217 91% 70%; --radius: 0.75rem;
+    --sidebar-background: 240 6% 4%; --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 217 91% 70%; --sidebar-primary-foreground: 240 6% 4%;
+    --sidebar-accent: 240 4% 11%; --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 100% / 0.1; --sidebar-ring: 217 91% 70%;
+    --font-sans: Inter, Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: Inter, Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 }
 
 @layer base {
   * { @apply border-border; }
-  html, body { max-width: 100%; overflow-x: hidden; }
+  html, body, #root { min-height: 100%; max-width: 100%; }
   body { @apply bg-background font-sans text-foreground antialiased; font-family: var(--font-sans); }
   h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
   button, input, textarea, select { font: inherit; }
   :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  ::selection { background: hsl(var(--primary) / .2); }
 }
 
 @layer utilities {
-  .glass { @apply border border-border bg-card shadow-sm transition-colors duration-200; }
-  .glass:hover { @apply border-primary/20; }
-  .glass-subtle { @apply border border-border bg-secondary/50 transition-colors duration-200; }
-  .glass-subtle:hover { @apply bg-secondary; }
-  .glass-static { @apply border border-border bg-card shadow-sm; }
-  .gradient-primary { @apply bg-primary; }
+  .glass { @apply border border-border bg-card transition-colors duration-150; }
+  .glass:hover { @apply border-white/20; }
+  .glass-subtle { @apply border border-border bg-secondary transition-colors duration-150; }
+  .glass-subtle:hover { @apply border-white/20; }
+  .glass-static { @apply border border-border bg-card; }
+  .gradient-primary { @apply bg-primary text-primary-foreground; }
   .gradient-text { @apply text-primary; }
-  .glow { box-shadow: 0 8px 24px -14px hsl(var(--primary) / 0.65); }
-  .hover-lift { @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md; }
+  .glow { box-shadow: none; }
+  .hover-lift { @apply transition-colors duration-150; }
+  .page-heading { @apply text-3xl font-display font-semibold tracking-tight sm:text-4xl; }
+  .eyebrow { @apply text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground; }
+  .surface-pill { @apply rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground; }
 }

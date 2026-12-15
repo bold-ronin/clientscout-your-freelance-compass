@@ -24,6 +24,7 @@ import {
   MessageSquare,
   Settings,
   CreditCard,
+  Palette,
   User,
   LogOut,
   Menu,
@@ -47,6 +48,7 @@ const navItems = [
   { href: '/chat', label: 'AI Chat', icon: MessageSquare },
   { href: '/settings', label: 'Settings', icon: Settings },
   { href: '/billing', label: 'Billing', icon: CreditCard },
+  { href: '/appearance', label: 'Appearance', icon: Palette },
 ];
 
 const themeOptions = [
@@ -77,11 +79,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         {/* Sidebar - Desktop */}
         <aside 
           className={cn(
-            "hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:flex-col transition-all duration-300 ease-in-out",
+            "hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:flex-col transition-all duration-200 ease-in-out p-3",
             collapsed ? "lg:w-16" : "lg:w-64"
           )}
         >
-          <div className="flex grow flex-col overflow-y-auto border-r border-border bg-sidebar">
+          <div className="flex grow flex-col overflow-y-auto rounded-xl border border-sidebar-border bg-sidebar">
             {/* Header with Logo and Toggle */}
             <div className={cn(
               "flex items-center h-14 border-b border-border px-3",
@@ -262,10 +264,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         </aside>
 
         {/* Mobile Header */}
-        <div className="sticky top-0 z-40 flex items-center gap-x-4 bg-card border-b border-border px-4 py-3 lg:hidden">
+        <div className="sticky top-0 z-40 flex items-center gap-x-4 border-b border-border bg-background px-4 py-3 lg:hidden">
           <button
             type="button"
-            className="-m-2.5 p-2.5 text-foreground"
+            aria-label="Open navigation menu"
+            aria-expanded={mobileMenuOpen}
+            className="-m-2.5 rounded-xl p-2.5 text-foreground transition-colors hover:bg-muted"
             onClick={() => setMobileMenuOpen(true)}
           >
             <Menu className="w-5 h-5" />
@@ -287,7 +291,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
-            <div className="fixed inset-0 bg-background/80 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
+            <div className="fixed inset-0 bg-background/90" onClick={() => setMobileMenuOpen(false)} />
             <div className="fixed inset-y-0 left-0 w-full max-w-xs bg-sidebar border-r border-border p-4">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-2">
