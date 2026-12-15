@@ -232,15 +232,16 @@ export default function Dashboard() {
     <DashboardLayout>
       <div className="space-y-8 animate-fade-in">
         {/* Header - Clean & Minimal */}
-        <div className="flex items-start justify-between">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-muted-foreground text-sm">Welcome back</p>
-            <h1 className="text-3xl font-display font-bold tracking-tight mt-1">Dashboard</h1>
+            <p className="eyebrow">Your freelance command center</p>
+            <h1 className="page-heading mt-2">Dashboard</h1>
+            <p className="mt-2 text-sm text-muted-foreground">A clear view of your pipeline and the next opportunity.</p>
           </div>
           <Button
             onClick={runAIAgent}
             disabled={isRunningAgent}
-            className="h-11 px-6 font-medium glow"
+            className="h-11 w-full px-6 font-medium glow sm:w-auto"
           >
             {isRunningAgent ? (
               <>
@@ -258,8 +259,8 @@ export default function Dashboard() {
 
         {/* Agent Status Card */}
         <div className="glass rounded-2xl p-5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-4">
               <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
                 agentStatus === 'running' ? 'bg-warning/10' : 'bg-success/10'
               }`}>
@@ -387,9 +388,7 @@ export default function Dashboard() {
               <>
                 <div className="space-y-2">
                   {paginatedLeads.map((lead) => {
-                    const jobTypes = ['Full-time', 'Part-time', 'Contract', 'Hourly', 'Fixed'];
-                    const jobType = jobTypes[Math.floor(Math.random() * jobTypes.length)];
-                    
+
                     return (
                       <Link
                         key={lead.id}
@@ -411,9 +410,6 @@ export default function Dashboard() {
                           <div className="flex items-center gap-2 mt-2">
                             <Badge variant="secondary" className="text-xs font-normal capitalize">
                               {lead.platform}
-                            </Badge>
-                            <Badge variant="outline" className="text-xs font-normal border-primary/20 text-primary/80">
-                              {jobType}
                             </Badge>
                             {lead.budget && (
                               <span className="text-xs text-muted-foreground flex items-center">

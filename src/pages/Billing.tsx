@@ -96,17 +96,18 @@ export default function Billing() {
 
   return (
     <DashboardLayout>
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="mx-auto max-w-5xl space-y-6 sm:space-y-8">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-display font-bold">Billing</h1>
-          <p className="text-muted-foreground mt-1">Manage your subscription and billing</p>
+          <p className="eyebrow">Membership &amp; usage</p>
+          <h1 className="page-heading mt-2">Billing</h1>
+          <p className="mt-2 text-muted-foreground">Manage your subscription and billing</p>
         </div>
 
         {/* Current Plan */}
         <Card className="glass border-2 border-primary/20">
           <CardContent className="p-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
                   <CreditCard className="w-7 h-7 text-primary" />

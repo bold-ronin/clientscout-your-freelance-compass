@@ -24,6 +24,7 @@ import {
   MessageSquare,
   Settings,
   CreditCard,
+  Palette,
   User,
   LogOut,
   Menu,
@@ -47,6 +48,7 @@ const navItems = [
   { href: '/chat', label: 'AI Chat', icon: MessageSquare },
   { href: '/settings', label: 'Settings', icon: Settings },
   { href: '/billing', label: 'Billing', icon: CreditCard },
+  { href: '/appearance', label: 'Appearance', icon: Palette },
 ];
 
 const themeOptions = [
@@ -265,7 +267,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         <div className="sticky top-0 z-40 flex items-center gap-x-4 border-b border-border/70 bg-background/85 px-4 py-3 backdrop-blur-xl lg:hidden">
           <button
             type="button"
-            className="-m-2.5 p-2.5 text-foreground"
+            aria-label="Open navigation menu"
+            aria-expanded={mobileMenuOpen}
+            className="-m-2.5 rounded-xl p-2.5 text-foreground transition-colors hover:bg-muted"
             onClick={() => setMobileMenuOpen(true)}
           >
             <Menu className="w-5 h-5" />
