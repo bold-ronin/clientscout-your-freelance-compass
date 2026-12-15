@@ -12,17 +12,17 @@ const plans = [
     period: '/month',
     description: 'Perfect for getting started',
     features: [
-      '10 leads per month',
-      'Basic AI matching',
-      '1 platform scan',
-      'Email support',
+'2 AI lead scans per day',
+'AI match scoring & proposals',
+'AI freelance chat assistant',
+'All freelance platforms',
     ],
     cta: 'Get Started',
     popular: false,
   },
   {
     name: 'Pro',
-    price: '$29',
+    price: '$19',
     period: '/month',
     description: 'Best for active freelancers',
     features: [
@@ -33,7 +33,7 @@ const plans = [
       'Priority support',
       'Real-time notifications',
     ],
-    cta: 'Start Free Trial',
+    cta: 'Upgrade to Pro',
     popular: true,
   },
   {
