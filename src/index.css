@@ -6,94 +6,65 @@
 
 @layer base {
   :root {
-    --background: 216 33% 97%;
-    --foreground: 221 39% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 221 39% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 221 39% 11%;
-    --primary: 225 76% 53%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 216 28% 94%;
-    --secondary-foreground: 221 39% 11%;
-    --muted: 216 28% 94%;
-    --muted-foreground: 218 14% 43%;
-    --accent: 225 76% 53%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 68% 49%;
-    --destructive-foreground: 0 0% 100%;
-    --success: 145 55% 35%;
-    --success-foreground: 0 0% 100%;
-    --warning: 35 80% 43%;
-    --warning-foreground: 0 0% 100%;
-    --border: 216 19% 88%;
-    --input: 216 19% 88%;
-    --ring: 225 76% 53%;
-    --radius: 0.875rem;
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 221 39% 11%;
-    --sidebar-primary: 225 76% 53%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 216 28% 94%;
-    --sidebar-accent-foreground: 221 39% 11%;
-    --sidebar-border: 216 19% 88%;
-    --sidebar-ring: 225 76% 53%;
-    --font-sans: 'DM Sans', system-ui, sans-serif;
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --background: 220 25% 97%; --foreground: 222 30% 13%;
+    --card: 0 0% 100%; --card-foreground: 222 30% 13%;
+    --popover: 0 0% 100%; --popover-foreground: 222 30% 13%;
+    --primary: 229 78% 57%; --primary-foreground: 0 0% 100%;
+    --secondary: 220 22% 93%; --secondary-foreground: 222 30% 16%;
+    --muted: 220 22% 93%; --muted-foreground: 220 12% 45%;
+    --accent: 229 78% 57%; --accent-foreground: 0 0% 100%;
+    --destructive: 0 68% 49%; --destructive-foreground: 0 0% 100%;
+    --success: 145 55% 35%; --success-foreground: 0 0% 100%;
+    --warning: 35 80% 43%; --warning-foreground: 0 0% 100%;
+    --border: 220 18% 88%; --input: 220 18% 88%; --ring: 229 78% 57%; --radius: 1rem;
+    --sidebar-background: 0 0% 100%; --sidebar-foreground: 222 30% 13%;
+    --sidebar-primary: 229 78% 57%; --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 22% 94%; --sidebar-accent-foreground: 222 30% 13%;
+    --sidebar-border: 220 18% 89%; --sidebar-ring: 229 78% 57%;
+    --font-sans: 'DM Sans', system-ui, sans-serif; --font-display: 'Space Grotesk', system-ui, sans-serif;
   }
-
   .dark {
-    --background: 222 24% 10%;
-    --foreground: 210 20% 96%;
-    --card: 222 21% 13%;
-    --card-foreground: 210 20% 96%;
-    --popover: 222 21% 13%;
-    --popover-foreground: 210 20% 96%;
-    --primary: 224 82% 69%;
-    --primary-foreground: 222 24% 10%;
-    --secondary: 222 17% 17%;
-    --secondary-foreground: 210 20% 96%;
-    --muted: 222 17% 17%;
-    --muted-foreground: 216 12% 67%;
-    --accent: 224 82% 69%;
-    --accent-foreground: 222 24% 10%;
-    --destructive: 0 62% 56%;
-    --destructive-foreground: 0 0% 100%;
-    --success: 145 46% 47%;
-    --success-foreground: 0 0% 100%;
-    --warning: 35 82% 58%;
-    --warning-foreground: 222 24% 10%;
-    --border: 222 14% 23%;
-    --input: 222 14% 23%;
-    --ring: 224 82% 69%;
-    --sidebar-background: 222 24% 10%;
-    --sidebar-foreground: 210 20% 96%;
-    --sidebar-primary: 224 82% 69%;
-    --sidebar-primary-foreground: 222 24% 10%;
-    --sidebar-accent: 222 17% 17%;
-    --sidebar-accent-foreground: 210 20% 96%;
-    --sidebar-border: 222 14% 23%;
-    --sidebar-ring: 224 82% 69%;
+    --background: 225 27% 8%; --foreground: 220 20% 94%;
+    --card: 224 23% 12%; --card-foreground: 220 20% 94%;
+    --popover: 224 23% 12%; --popover-foreground: 220 20% 94%;
+    --primary: 229 86% 72%; --primary-foreground: 225 27% 8%;
+    --secondary: 224 18% 16%; --secondary-foreground: 220 20% 94%;
+    --muted: 224 18% 16%; --muted-foreground: 220 12% 65%;
+    --accent: 229 86% 72%; --accent-foreground: 225 27% 8%;
+    --destructive: 0 62% 56%; --destructive-foreground: 0 0% 100%;
+    --success: 145 46% 47%; --success-foreground: 0 0% 100%;
+    --warning: 35 82% 58%; --warning-foreground: 225 27% 8%;
+    --border: 222 16% 23%; --input: 222 16% 23%; --ring: 229 86% 72%;
+    --sidebar-background: 225 27% 9%; --sidebar-foreground: 220 20% 94%;
+    --sidebar-primary: 229 86% 72%; --sidebar-primary-foreground: 225 27% 8%;
+    --sidebar-accent: 224 18% 16%; --sidebar-accent-foreground: 220 20% 94%;
+    --sidebar-border: 222 16% 21%; --sidebar-ring: 229 86% 72%;
   }
 }
 
 @layer base {
   * { @apply border-border; }
-  html, body { max-width: 100%; overflow-x: hidden; }
-  body { @apply bg-background font-sans text-foreground antialiased; font-family: var(--font-sans); }
+  html, body, #root { min-height: 100%; max-width: 100%; }
+  body { @apply bg-background font-sans text-foreground antialiased; font-family: var(--font-sans); background-image: radial-gradient(ellipse at 15% 0%, hsl(var(--primary) / .07), transparent 38%); }
   h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
   button, input, textarea, select { font: inherit; }
   :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  ::selection { background: hsl(var(--primary) / .2); }
 }
 
 @layer utilities {
-  .glass { @apply border border-border bg-card shadow-sm transition-colors duration-200; }
-  .glass:hover { @apply border-primary/20; }
-  .glass-subtle { @apply border border-border bg-secondary/50 transition-colors duration-200; }
+  .glass { @apply border border-border/80 bg-card/75 shadow-sm transition-all duration-200; backdrop-filter: blur(18px); }
+  .glass:hover { @apply border-primary/25 shadow-md; }
+  .glass-subtle { @apply border border-border/70 bg-secondary/55 transition-colors duration-200; backdrop-filter: blur(14px); }
   .glass-subtle:hover { @apply bg-secondary; }
-  .glass-static { @apply border border-border bg-card shadow-sm; }
+  .glass-static { @apply border border-border/80 bg-card/75 shadow-sm; backdrop-filter: blur(18px); }
   .gradient-primary { @apply bg-primary; }
   .gradient-text { @apply text-primary; }
-  .glow { box-shadow: 0 8px 24px -14px hsl(var(--primary) / 0.65); }
+  .glow { box-shadow: 0 10px 32px -16px hsl(var(--primary) / .75); }
   .hover-lift { @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md; }
+}
+
+@media (max-width: 640px) {
+  body { background-image: none; }
+  .glass { backdrop-filter: blur(12px); }
 }

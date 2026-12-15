@@ -77,11 +77,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         {/* Sidebar - Desktop */}
         <aside 
           className={cn(
-            "hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:flex-col transition-all duration-300 ease-in-out",
+            "hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:flex-col transition-all duration-300 ease-in-out p-3",
             collapsed ? "lg:w-16" : "lg:w-64"
           )}
         >
-          <div className="flex grow flex-col overflow-y-auto border-r border-border bg-sidebar">
+          <div className="flex grow flex-col overflow-y-auto rounded-3xl border border-sidebar-border bg-sidebar shadow-[0_20px_60px_-32px_hsl(var(--foreground)/0.24)]">
             {/* Header with Logo and Toggle */}
             <div className={cn(
               "flex items-center h-14 border-b border-border px-3",
@@ -262,7 +262,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         </aside>
 
         {/* Mobile Header */}
-        <div className="sticky top-0 z-40 flex items-center gap-x-4 bg-card border-b border-border px-4 py-3 lg:hidden">
+        <div className="sticky top-0 z-40 flex items-center gap-x-4 border-b border-border/70 bg-background/85 px-4 py-3 backdrop-blur-xl lg:hidden">
           <button
             type="button"
             className="-m-2.5 p-2.5 text-foreground"
