@@ -16,14 +16,13 @@ import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
 import Billing from "./pages/Billing";
 import Pricing from "./pages/Pricing";
-import Appearance from "./pages/Appearance";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="clientscout-theme">
       <AuthProvider>
         <SidebarProvider>
           <TooltipProvider>
@@ -41,7 +40,6 @@ const App = () => (
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/billing" element={<Billing />} />
                 <Route path="/pricing" element={<Pricing />} />
-                <Route path="/appearance" element={<Appearance />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </BrowserRouter>

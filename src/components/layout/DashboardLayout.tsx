@@ -24,13 +24,11 @@ import {
   MessageSquare,
   Settings,
   CreditCard,
-  Palette,
   User,
   LogOut,
   Menu,
   X,
   Sparkles,
-  Monitor,
   Moon,
   Sun,
   PanelLeftClose,
@@ -46,13 +44,10 @@ const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/leads', label: 'Leads', icon: Target },
   { href: '/chat', label: 'AI Chat', icon: MessageSquare },
-  { href: '/settings', label: 'Settings', icon: Settings },
   { href: '/billing', label: 'Billing', icon: CreditCard },
-  { href: '/appearance', label: 'Appearance', icon: Palette },
 ];
 
 const themeOptions = [
-  { value: 'system', label: 'System', icon: Monitor },
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'dark', label: 'Dark', icon: Moon },
 ];
@@ -71,7 +66,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   };
 
   const userInitials = user?.email?.charAt(0).toUpperCase() || 'U';
-  const currentTheme = themeOptions.find(t => t.value === theme) || themeOptions[0];
+  const currentTheme = themeOptions.find((option) => option.value === theme) ?? themeOptions[1];
 
   return (
     <TooltipProvider delayDuration={0}>
@@ -84,48 +79,34 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           )}
         >
           <div className="flex grow flex-col overflow-y-auto rounded-xl border border-sidebar-border bg-sidebar">
-            {/* Header with Logo and Toggle */}
+            {/* Brand and persistent sidebar control */}
             <div className={cn(
-              "flex items-center h-14 border-b border-border px-3",
+              "flex h-14 items-center border-b border-border px-3",
               collapsed ? "justify-center" : "justify-between"
             )}>
-              <Link to="/dashboard" className={cn(
-                "flex items-center gap-2.5",
-                collapsed && "justify-center"
-              )}>
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Sparkles className="w-4 h-4 text-primary-foreground" />
-                </div>
-                {!collapsed && (
-                  <span className="font-display font-semibold text-lg text-foreground">ClientScout</span>
-                )}
-              </Link>
               {!collapsed && (
-                <button
-                  onClick={() => setCollapsed(true)}
-                  className="p-1.5 rounded-md hover:bg-sidebar-accent text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <PanelLeftClose className="w-4 h-4" />
-                </button>
+                <Link to="/dashboard" className="flex items-center gap-2.5">
+                  <div className="flex size-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary">
+                    <Sparkles className="size-4 text-primary-foreground" />
+                  </div>
+                  <span className="font-display text-lg font-semibold text-foreground">ClientScout</span>
+                </Link>
               )}
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                    aria-expanded={!collapsed}
+                    onClick={() => setCollapsed(!collapsed)}
+                    className="flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground focus-visible:outline-none"
+                  >
+                    {collapsed ? <PanelLeft className="size-4" /> : <PanelLeftClose className="size-4" />}
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="right">{collapsed ? 'Expand sidebar' : 'Collapse sidebar'}</TooltipContent>
+              </Tooltip>
             </div>
-
-            {/* Expand button when collapsed */}
-            {collapsed && (
-              <div className="px-3 py-2">
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <button
-                      onClick={() => setCollapsed(false)}
-                      className="w-full p-2 rounded-md hover:bg-sidebar-accent text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center"
-                    >
-                      <PanelLeft className="w-4 h-4" />
-                    </button>
-                  </TooltipTrigger>
-                  <TooltipContent side="right">Expand sidebar</TooltipContent>
-                </Tooltip>
-              </div>
-            )}
 
             {/* Navigation */}
             <nav className="flex flex-1 flex-col px-3 py-2">
@@ -174,13 +155,10 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                       "flex items-center rounded-lg text-muted-foreground hover:bg-sidebar-accent hover:text-foreground transition-colors",
                       collapsed ? "w-full justify-center p-2.5" : "w-full gap-3 px-3 py-2.5"
                     )}>
-<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M12 2a10 10 0 0 0 0 20V2z" fill="currentColor" stroke="none" />
-                      </svg>
+                      <currentTheme.icon className="size-5" />
                       {!collapsed && (
                         <>
-                          <span className="text-sm font-medium">Appearance</span>
+                          <span className="text-sm font-medium">Theme</span>
                           <span className="ml-auto text-xs text-muted-foreground/60">{currentTheme.label}</span>
                         </>
                       )}
@@ -336,7 +314,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   <DropdownMenuTrigger asChild>
                     <button className="w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-sidebar-accent hover:text-foreground transition-colors">
                       <currentTheme.icon className="w-5 h-5" />
-                      <span>Appearance</span>
+                      <span>Theme</span>
                       <span className="ml-auto text-xs text-muted-foreground/60">{currentTheme.label}</span>
                     </button>
                   </DropdownMenuTrigger>
