@@ -81,7 +81,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             collapsed ? "lg:w-[4.25rem]" : "lg:w-60"
           )}
         >
-          <div className="flex grow flex-col overflow-y-auto border-r border-white/10 bg-sidebar">
+          <div className="flex grow flex-col overflow-y-auto border-r border-sidebar-border bg-sidebar">
             {/* Header with Logo and Toggle */}
             <div className={cn(
               "flex items-center h-14 border-b border-border px-3",
@@ -133,11 +133,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   const linkContent = (
                     <Link
                       to={item.href}
+                      aria-current={isActive ? 'page' : undefined}
                       className={cn(
                         'group flex items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-sm font-medium transition-all duration-200',
                         isActive
-                          ? 'border-white/10 bg-white/[0.07] text-foreground shadow-sm'
-                          : 'text-muted-foreground hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-foreground',
+                          ? 'border-primary/20 bg-primary/10 text-foreground shadow-sm'
+                          : 'text-muted-foreground hover:border-border hover:bg-secondary/70 hover:text-foreground',
                         collapsed && 'justify-center px-2'
                       )}
                     >
@@ -172,10 +173,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                       "flex items-center rounded-lg text-muted-foreground hover:bg-sidebar-accent hover:text-foreground transition-colors",
                       collapsed ? "w-full justify-center p-2.5" : "w-full gap-3 px-3 py-2.5"
                     )}>
-<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M12 2a10 10 0 0 0 0 20V2z" fill="currentColor" stroke="none" />
-                      </svg>
+<currentTheme.icon className="w-5 h-5" aria-hidden="true" />
                       {!collapsed && (
                         <>
                           <span className="text-sm font-medium">Appearance</span>
