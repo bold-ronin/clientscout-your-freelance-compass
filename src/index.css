@@ -50,6 +50,7 @@
   body { @apply bg-background font-sans text-foreground antialiased; font-family: var(--font-sans); }
   h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
   button, input, textarea, select { font: inherit; }
+  svg.lucide { stroke-width: 1.5; }
   :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
   ::selection { background: hsl(var(--primary) / .2); }
 }
@@ -67,4 +68,13 @@
   .page-heading { @apply text-3xl font-display font-semibold tracking-tight sm:text-4xl; }
   .eyebrow { @apply text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground; }
   .surface-pill { @apply rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

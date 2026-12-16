@@ -18,7 +18,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { toast } from 'sonner';
-import { Save, X, Plus, Loader2 } from 'lucide-react';
+import { Save, X, Plus, Loader2, Monitor } from 'lucide-react';
+import { ThemeModeSwitcher } from '@/components/ThemeModeSwitcher';
 
 interface UserSettings {
   id: string;
@@ -179,6 +180,16 @@ export default function Settings() {
             Save Changes
           </Button>
         </div>
+
+        <Card className="glass">
+          <CardHeader>
+            <div className="flex items-start gap-3">
+              <span className="flex size-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/[0.08] text-primary"><Monitor size={18} strokeWidth={1.5} aria-hidden="true" /></span>
+              <div><CardTitle className="font-display">Appearance</CardTitle><CardDescription>Choose a theme for ClientScout, or follow your device preference.</CardDescription></div>
+            </div>
+          </CardHeader>
+          <CardContent><ThemeModeSwitcher /></CardContent>
+        </Card>
 
         {/* Keywords */}
         <Card className="glass">

@@ -21,6 +21,7 @@ import {
   Target,
   DollarSign,
   Zap,
+  Radar,
   Activity,
   Bot,
   ArrowUpRight,
@@ -46,7 +47,7 @@ interface AgentRun {
   completed_at: string | null;
 }
 
-const LEADS_PER_PAGE = 5;
+const LEADS_PER_PAGE = 6;
 
 export default function Dashboard() {
   const { user, loading } = useAuth();
@@ -241,16 +242,16 @@ export default function Dashboard() {
           <Button
             onClick={runAIAgent}
             disabled={isRunningAgent}
-            className="h-10 w-full px-5 font-medium sm:w-auto"
+            className="h-10 w-full border border-primary/30 px-5 font-medium shadow-[0_4px_20px_hsl(var(--primary)/0.12)] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_28px_hsl(var(--primary)/0.22)] sm:w-auto"
           >
             {isRunningAgent ? (
               <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                <span className="mr-2 inline-flex size-5 items-center justify-center rounded-full bg-primary-foreground/10"><Radar className="size-4 animate-spin" strokeWidth={1.5} /></span>
                 Scanning...
               </>
             ) : (
               <>
-                <Zap className="w-4 h-4 mr-2" />
+                <Radar className="mr-2 size-4" strokeWidth={1.5} />
                 Find Leads
               </>
             )}
@@ -261,10 +262,10 @@ export default function Dashboard() {
         <div className="glass rounded-xl p-4 sm:p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 items-center gap-4">
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+              <div className={`flex size-12 items-center justify-center rounded-xl border border-border ${
                 agentStatus === 'running' ? 'bg-warning/10' : 'bg-success/10'
               }`}>
-                <Bot className={`w-6 h-6 ${agentStatus === 'running' ? 'text-warning' : 'text-success'}`} />
+                <Bot className={`size-5 ${agentStatus === 'running' ? 'text-warning' : 'text-success'}`} strokeWidth={1.5} />
               </div>
               <div>
                 <div className="flex items-center gap-3">
@@ -356,9 +357,9 @@ export default function Dashboard() {
           
           <div className="p-5">
             {leadsLoading ? (
-              <div className="space-y-3">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="flex items-center gap-4 rounded-xl border border-border bg-secondary p-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {[1, 2, 3, 4].map((i) => (
+                    <div key={i} className="flex items-center gap-4 rounded-xl border border-border bg-secondary p-4">
                     <Skeleton className="h-12 w-12 rounded-xl" />
                     <div className="flex-1">
                       <Skeleton className="h-4 w-2/3 mb-2" />
@@ -386,48 +387,29 @@ export default function Dashboard() {
               </div>
             ) : (
               <>
-                <div className="space-y-2">
-                  {paginatedLeads.map((lead) => {
-
-                    return (
-                      <Link
-                        key={lead.id}
-                        to={`/leads/${lead.id}`}
-                        className="group flex items-center gap-4 rounded-xl border border-border bg-secondary p-4 transition-colors hover:border-foreground/20 hover:bg-muted"
-                      >
-                        {/* Platform */}
-                        <div className="w-10 h-10 rounded-lg border border-border bg-secondary flex items-center justify-center shrink-0">
-                          <span className="text-sm font-bold text-foreground/80">
-                            {lead.platform.slice(0, 2).toUpperCase()}
-                          </span>
-                        </div>
-                        
-                        {/* Info */}
-                        <div className="flex-1 min-w-0">
-                          <p className="font-medium text-foreground line-clamp-1 group-hover:text-primary transition-colors">
-                            {lead.description}
-                          </p>
-                          <div className="flex items-center gap-2 mt-2">
-                            <Badge variant="secondary" className="text-xs font-normal capitalize">
-                              {lead.platform}
-                            </Badge>
-                            {lead.budget && (
-                              <span className="text-xs text-muted-foreground flex items-center">
-                                <DollarSign className="w-3 h-3 mr-0.5" />
-                                {lead.budget}
-                              </span>
-                            )}
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {paginatedLeads.map((lead) => (
+                    <Link
+                      key={lead.id}
+                      to={`/leads/${lead.id}`}
+                      className="group flex min-h-44 flex-col rounded-xl border border-border bg-card/80 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/25 hover:bg-card hover:shadow-[0_12px_36px_-24px_hsl(var(--foreground)/0.28)]"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60 text-xs font-semibold tracking-wide">{lead.platform.slice(0, 2).toUpperCase()}</span>
+                        <div className="min-w-0 flex-1">
+                          <p className="line-clamp-2 min-h-10 text-sm font-semibold leading-relaxed transition-colors group-hover:text-primary">{lead.description}</p>
+                          <div className="mt-3 flex flex-wrap items-center gap-2">
+                            <Badge variant="secondary" className="text-xs font-normal capitalize">{lead.platform}</Badge>
+                            {lead.budget && <span className="inline-flex items-center rounded-full border border-border bg-muted/50 px-2.5 py-1 text-xs text-muted-foreground"><DollarSign size={13} strokeWidth={1.5} className="mr-0.5" />{lead.budget}</span>}
                           </div>
                         </div>
-                        
-                        {/* Match Score */}
-                        <div className="flex flex-col items-center shrink-0">
-                          <CircularProgress value={lead.match_score} size={48} strokeWidth={4} />
-                          <span className="text-[10px] text-muted-foreground mt-1.5 uppercase tracking-wider font-medium">Match</span>
-                        </div>
-                      </Link>
-                    );
-                  })}
+                      </div>
+                      <div className="mt-auto flex items-center justify-between border-t border-border pt-3">
+                        <span className={cn('rounded-full px-2.5 py-1 text-xs font-medium', getMatchScoreColor(lead.match_score))}>{lead.match_score}% match</span>
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">View lead &amp; proposal <ArrowUpRight size={14} strokeWidth={1.5} /></span>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
 
                 {/* Pagination */}

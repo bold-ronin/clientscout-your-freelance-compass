@@ -31,6 +31,7 @@ import {
   Sparkles,
   Moon,
   Sun,
+  Monitor,
   PanelLeftClose,
   PanelLeft,
 } from 'lucide-react';
@@ -49,6 +50,7 @@ const navItems = [
 
 const themeOptions = [
   { value: 'light', label: 'Light', icon: Sun },
+  { value: 'system', label: 'System', icon: Monitor },
   { value: 'dark', label: 'Dark', icon: Moon },
 ];
 
@@ -117,17 +119,16 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                     <Link
                       to={item.href}
                       className={cn(
-                        'group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                        'group flex items-center gap-3 rounded-lg border px-3 py-2.5 text-sm font-medium transition-all duration-200',
                         isActive
-                          ? 'bg-sidebar-accent text-foreground'
-                          : 'text-muted-foreground hover:bg-sidebar-accent/50 hover:text-foreground',
+                          ? 'border-border bg-sidebar-accent text-foreground shadow-sm'
+                          : 'border-transparent text-muted-foreground hover:border-border hover:bg-sidebar-accent/50 hover:text-foreground',
                         collapsed && 'justify-center px-2'
                       )}
                     >
-                      <item.icon className={cn(
-                        'w-5 h-5 flex-shrink-0',
-                        isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground'
-                      )} />
+                      <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg border transition-colors', isActive ? 'border-primary/20 bg-primary/10' : 'border-border bg-muted/50 group-hover:bg-muted')}>
+                        <item.icon className={cn('size-4', isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground')} strokeWidth={1.5} />
+                      </span>
                       {!collapsed && item.label}
                     </Link>
                   );
@@ -357,10 +358,13 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
         {/* Main Content */}
         <main className={cn(
-          "transition-all duration-300 ease-in-out overflow-x-hidden",
+          "min-h-screen overflow-x-hidden transition-all duration-300 ease-in-out",
           collapsed ? "lg:pl-16" : "lg:pl-64"
         )}>
-          <div className="p-4 lg:p-8 overflow-x-hidden">{children}</div>
+          <div className="min-h-[calc(100vh-3rem)] p-4 lg:p-8">{children}</div>
+          <footer className="border-t border-border px-4 py-4 text-xs text-muted-foreground lg:px-8">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"><span>© {new Date().getFullYear()} ClientScout</span><span>Find work that fits.</span></div>
+          </footer>
         </main>
       </div>
     </TooltipProvider>

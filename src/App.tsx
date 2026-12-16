@@ -22,7 +22,7 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="clientscout-theme">
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem storageKey="clientscout-theme">
       <AuthProvider>
         <SidebarProvider>
           <TooltipProvider>
