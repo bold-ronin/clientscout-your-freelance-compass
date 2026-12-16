@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useAuth } from '@/hooks/useAuth';
+import SiteFooter from '@/components/layout/SiteFooter';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Check, ChevronRight, Search, ShieldCheck, Sparkles, Target, Zap } from 'lucide-react';
 
@@ -157,12 +158,7 @@ export default function Index() {
           </section>
         </main>
 
-        <footer className="border-t border-border">
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <span className="font-display font-semibold text-foreground">ClientScout</span>
-            <span>© {new Date().getFullYear()} ClientScout. All rights reserved.</span>
-          </div>
-        </footer>
+        <SiteFooter />
       </div>
     </>
   );
