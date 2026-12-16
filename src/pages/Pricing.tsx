@@ -12,28 +12,28 @@ const plans = [
     period: '/month',
     description: 'Perfect for getting started',
     features: [
-      '10 leads per month',
-      'Basic AI matching',
-      '1 platform scan',
-      'Email support',
+      '2 AI lead scans per day',
+      'AI match scoring & proposals',
+      'AI freelance chat assistant',
+      'All freelance platforms',
     ],
     cta: 'Get Started',
     popular: false,
   },
   {
     name: 'Pro',
-    price: '$29',
+    price: '$19',
     period: '/month',
     description: 'Best for active freelancers',
     features: [
-      'Unlimited leads',
+      'Unlimited daily AI lead scans',
       'Advanced AI matching',
       'All platform scans',
       'AI-generated proposals',
       'Priority support',
       'Real-time notifications',
     ],
-    cta: 'Start Free Trial',
+    cta: 'Upgrade to Pro',
     popular: true,
   },
   {
@@ -49,8 +49,9 @@ const plans = [
       'API access',
       'White-label options',
     ],
-    cta: 'Contact Sales',
+    cta: 'Coming Soon',
     popular: false,
+    comingSoon: true,
   },
 ];
 
@@ -112,16 +113,16 @@ export default function Pricing() {
 
           {/* Pricing Cards */}
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {plans.map((plan, i) => (
+            {plans.map((plan) => (
               <Card 
                 key={plan.name}
-                className={`relative glass border-2 transition-all duration-300 hover:scale-[1.02] ${
+                className={`relative glass border-2 transition-all duration-300 ${
                   plan.popular ? 'border-primary shadow-xl shadow-primary/10' : 'border-border/50'
-                }`}
+                } ${plan.comingSoon ? 'opacity-60' : 'hover:scale-[1.02]'}`}
               >
-                {plan.popular && (
-                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 gradient-primary">
-                    Most Popular
+                {(plan.popular || plan.comingSoon) && (
+                  <Badge className={`absolute -top-3 left-1/2 -translate-x-1/2 ${plan.popular ? 'gradient-primary' : 'bg-secondary text-muted-foreground'}`}>
+                    {plan.popular ? 'Most Popular' : 'Soon'}
                   </Badge>
                 )}
                 <CardHeader className="text-center pb-2">
@@ -148,10 +149,11 @@ export default function Pricing() {
                   <Button 
                     className={`w-full h-12 ${plan.popular ? 'gradient-primary' : ''}`}
                     variant={plan.popular ? 'default' : 'outline'}
+                    disabled={plan.comingSoon}
                     onClick={() => navigate('/auth')}
                   >
                     {plan.cta}
-                    <ArrowRight className="w-4 h-4 ml-2" />
+                    {!plan.comingSoon && <ArrowRight className="w-4 h-4 ml-2" />}
                   </Button>
                 </CardFooter>
               </Card>
@@ -161,7 +163,7 @@ export default function Pricing() {
           {/* FAQ / Trust Section */}
           <div className="mt-20 text-center">
             <p className="text-muted-foreground mb-4">
-              Trusted by 5,000+ freelancers worldwide
+              Trusted by freelancers worldwide
             </p>
             <div className="flex flex-wrap justify-center gap-8 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">

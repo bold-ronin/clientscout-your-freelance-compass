@@ -21,7 +21,7 @@ const plans = [
     period: 'forever',
     description: 'Perfect for getting started',
     features: [
-      '10 leads per month',
+      '2 AI lead scans per day',
       'Basic AI proposals',
       'Email support',
     ],
@@ -29,7 +29,7 @@ const plans = [
   },
   {
     name: 'Pro',
-    price: '$29',
+    price: '$19',
     period: 'per month',
     description: 'For serious freelancers',
     features: [
