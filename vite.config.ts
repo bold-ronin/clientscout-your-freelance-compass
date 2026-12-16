@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
-    allowedHosts: ["sb-20dfowwflgnp.vercel.run"],
+    allowedHosts: ["sb-3s973kman4jl.vercel.run"],
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   envPrefix: ["VITE_", "NEXT_PUBLIC_"],
