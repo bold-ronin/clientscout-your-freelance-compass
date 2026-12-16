@@ -33,7 +33,7 @@ import {
   Moon,
   Sun,
   PanelLeftClose,
-  PanelLeft,
+  PanelLeftOpen,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
@@ -54,6 +54,15 @@ const themeOptions = [
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'dark', label: 'Dark', icon: Moon },
 ];
+
+function AppearanceIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-5">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 3a9 9 0 0 0 0 18V3Z" fill="currentColor" />
+    </svg>
+  );
+}
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const { user, signOut } = useAuth();
@@ -100,10 +109,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               </Link>
               {!collapsed && (
                 <button
+                  type="button"
+                  aria-label="Collapse sidebar"
                   onClick={() => setCollapsed(true)}
-                  className="p-1.5 rounded-md hover:bg-sidebar-accent text-muted-foreground hover:text-foreground transition-colors"
+                  className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
                 >
-                  <PanelLeftClose className="w-4 h-4" />
+                  <PanelLeftClose className="size-4" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -114,10 +125,12 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <button
+                      type="button"
+                      aria-label="Expand sidebar"
                       onClick={() => setCollapsed(false)}
-                      className="w-full p-2 rounded-md hover:bg-sidebar-accent text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center"
+                      className="flex w-full items-center justify-center rounded-md p-2 text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-foreground"
                     >
-                      <PanelLeft className="w-4 h-4" />
+                      <PanelLeftOpen className="size-4" aria-hidden="true" />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent side="right">Expand sidebar</TooltipContent>
@@ -172,10 +185,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                       "flex items-center rounded-lg text-muted-foreground hover:bg-sidebar-accent hover:text-foreground transition-colors",
                       collapsed ? "w-full justify-center p-2.5" : "w-full gap-3 px-3 py-2.5"
                     )}>
-<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M12 2a10 10 0 0 0 0 20V2z" fill="currentColor" stroke="none" />
-                      </svg>
+<AppearanceIcon />
                       {!collapsed && (
                         <>
                           <span className="text-sm font-medium">Appearance</span>
@@ -331,7 +341,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <button className="w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-sidebar-accent hover:text-foreground transition-colors">
-                      <currentTheme.icon className="w-5 h-5" />
+                      <AppearanceIcon />
                       <span>Appearance</span>
                       <span className="ml-auto text-xs text-muted-foreground/60">{currentTheme.label}</span>
                     </button>
