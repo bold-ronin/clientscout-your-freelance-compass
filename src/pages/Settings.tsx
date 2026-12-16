@@ -18,7 +18,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { toast } from 'sonner';
-import { Save, X, Plus, Loader2 } from 'lucide-react';
+import { useTheme } from 'next-themes';
+import { Save, X, Plus, Loader2, Sun, Moon, Monitor } from 'lucide-react';
 
 interface UserSettings {
   id: string;
@@ -46,6 +47,7 @@ const TIMEZONES = [
 
 export default function Settings() {
   const { user, loading } = useAuth();
+  const { theme, setTheme } = useTheme();
   const navigate = useNavigate();
   const [settings, setSettings] = useState<UserSettings | null>(null);
   const [settingsLoading, setSettingsLoading] = useState(true);
@@ -89,7 +91,7 @@ export default function Settings() {
         setNotificationsEnabled(data.notifications_enabled ?? true);
         setTimezone(data.timezone || 'UTC');
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error fetching settings:', error);
     } finally {
       setSettingsLoading(false);
@@ -124,8 +126,8 @@ export default function Settings() {
 
       toast.success('Settings saved successfully!');
       fetchSettings();
-    } catch (error: any) {
-      toast.error(error.message || 'Failed to save settings');
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : 'Failed to save settings');
     } finally {
       setIsSaving(false);
     }
@@ -178,6 +180,23 @@ export default function Settings() {
             Save Changes
           </Button>
         </div>
+
+        <Card className="glass">
+          <CardHeader>
+            <CardTitle className="font-display">Appearance</CardTitle>
+            <CardDescription>Choose how ClientScout looks on this device</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="inline-flex rounded-xl border border-border bg-secondary/60 p-1" role="group" aria-label="Color theme">
+              {[{ value: 'light', label: 'Light', Icon: Sun }, { value: 'dark', label: 'Dark', Icon: Moon }, { value: 'system', label: 'System', Icon: Monitor }].map(({ value, label, Icon }) => (
+                <button key={value} type="button" aria-pressed={theme === value} onClick={() => setTheme(value)} className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${theme === value ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>
+                  <Icon className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                  {label}
+                </button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Keywords */}
         <Card className="glass">

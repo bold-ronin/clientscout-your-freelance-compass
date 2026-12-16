@@ -77,11 +77,11 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         {/* Sidebar - Desktop */}
         <aside 
           className={cn(
-            "hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:flex-col transition-all duration-300 ease-in-out",
-            collapsed ? "lg:w-16" : "lg:w-64"
+            "hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:flex-col transition-[width] duration-300 ease-in-out",
+            collapsed ? "lg:w-[4.25rem]" : "lg:w-60"
           )}
         >
-          <div className="flex grow flex-col overflow-y-auto border-r border-border bg-sidebar">
+          <div className="flex grow flex-col overflow-y-auto border-r border-white/10 bg-sidebar">
             {/* Header with Logo and Toggle */}
             <div className={cn(
               "flex items-center h-14 border-b border-border px-3",
@@ -134,10 +134,10 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                     <Link
                       to={item.href}
                       className={cn(
-                        'group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                        'group flex items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-sm font-medium transition-all duration-200',
                         isActive
-                          ? 'bg-sidebar-accent text-foreground'
-                          : 'text-muted-foreground hover:bg-sidebar-accent/50 hover:text-foreground',
+                          ? 'border-white/10 bg-white/[0.07] text-foreground shadow-sm'
+                          : 'text-muted-foreground hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-foreground',
                         collapsed && 'justify-center px-2'
                       )}
                     >
@@ -376,7 +376,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         {/* Main Content */}
         <main className={cn(
           "transition-all duration-300 ease-in-out overflow-x-hidden",
-          collapsed ? "lg:pl-16" : "lg:pl-64"
+          collapsed ? "lg:pl-[4.25rem]" : "lg:pl-60"
         )}>
           <div className="p-4 lg:p-8 overflow-x-hidden">{children}</div>
         </main>

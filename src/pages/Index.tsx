@@ -1,9 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useAuth } from '@/hooks/useAuth';
+import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Check, ChevronRight, Search, ShieldCheck, Sparkles, Target, Zap } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { ArrowRight, Check, ChevronRight, Search, ShieldCheck, Sparkles, Target, Zap, Sun, Moon, Monitor } from 'lucide-react';
 
 const features = [
   {
@@ -29,9 +31,112 @@ const opportunities = [
   { initials: 'AR', client: 'Aster Research', title: 'Landing page and conversion system', budget: '$1,800 fixed', score: '86%', source: 'Upwork' },
 ];
 
+function DiscoveryGlobe() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rotationRef = useRef(0);
+  const dragRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext('2d');
+    if (!canvas || !context) return;
+
+    let frame = 0;
+    let width = 0;
+    let height = 0;
+    const resize = () => {
+      const bounds = canvas.getBoundingClientRect();
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = bounds.width;
+      height = bounds.height;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+      const radius = Math.min(width, height) * 0.39;
+      const centerX = width * 0.5;
+      const centerY = height * 0.5;
+      const rotation = rotationRef.current;
+      context.lineWidth = 0.7;
+
+      for (let latitude = -1.25; latitude <= 1.25; latitude += 0.2) {
+        for (let longitude = 0; longitude < Math.PI * 2; longitude += 0.17) {
+          const x = Math.cos(latitude) * Math.sin(longitude + rotation);
+          const y = Math.sin(latitude);
+          const z = Math.cos(latitude) * Math.cos(longitude + rotation);
+          if (z < -0.12) continue;
+          const depth = (z + 1) / 2;
+          const size = 0.7 + depth * 1.3;
+          context.beginPath();
+          context.arc(centerX + x * radius, centerY - y * radius, size, 0, Math.PI * 2);
+          context.fillStyle = `rgba(112, 164, 255, ${0.16 + depth * 0.62})`;
+          context.fill();
+        }
+      }
+      rotationRef.current += dragRef.current === null ? 0.0018 : 0;
+      frame = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="size-full touch-none"
+      role="img"
+      aria-label="Animated globe illustrating freelance opportunities discovered worldwide"
+      onPointerDown={(event) => { dragRef.current = event.clientX; event.currentTarget.setPointerCapture(event.pointerId); }}
+      onPointerMove={(event) => {
+        if (dragRef.current !== null) {
+          rotationRef.current += (event.clientX - dragRef.current) * 0.008;
+          dragRef.current = event.clientX;
+        }
+      }}
+      onPointerUp={() => { dragRef.current = null; }}
+      onPointerCancel={() => { dragRef.current = null; }}
+    />
+  );
+}
+
+function ThemeModePill() {
+  const { theme, setTheme } = useTheme();
+  const options = [
+    { value: 'light', label: 'Light theme', Icon: Sun },
+    { value: 'system', label: 'System theme', Icon: Monitor },
+    { value: 'dark', label: 'Dark theme', Icon: Moon },
+  ];
+  return (
+    <div className="inline-flex items-center rounded-full border border-border bg-secondary/70 p-1" role="group" aria-label="Color theme">
+      {options.map(({ value, label, Icon }) => (
+        <button key={value} type="button" aria-label={label} aria-pressed={theme === value} onClick={() => setTheme(value)} className={`flex size-8 items-center justify-center rounded-full transition-colors ${theme === value ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>
+          <Icon className="size-4" strokeWidth={1.5} aria-hidden="true" />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const legalCopy: Record<string, string> = {
+  Privacy: 'ClientScout uses account information and the preferences you provide to operate your workspace and tailor lead discovery. Avoid submitting sensitive personal or client information unless it is needed for your use of the service. For questions about your account data, contact the ClientScout team.',
+  Terms: 'Use ClientScout only for lawful professional purposes. You remain responsible for reviewing opportunities, verifying information, and approving any proposal before it is sent. Features and availability may change as the service evolves.',
+  Cookies: 'ClientScout may use essential browser storage to keep the application working, remember your selected appearance, and support sign-in. Your browser settings can control or clear site storage; doing so may sign you out or reset preferences.',
+  Security: 'ClientScout uses hosted authentication and database services to support account access and workspace data. Use a unique password, keep your sign-in credentials private, and report suspected unauthorized account access to the ClientScout team.',
+};
+
 export default function Index() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const [activeLegal, setActiveLegal] = useState<string | null>(null);
 
   useEffect(() => {
     if (!loading && user) navigate('/dashboard');
@@ -92,14 +197,17 @@ export default function Index() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-2xl lg:mx-0" aria-label="Preview of a ClientScout lead list">
-              <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_80px_-32px_hsl(var(--foreground)/0.25)]">
+            <div className="relative mx-auto w-full max-w-2xl lg:mx-0" role="region" aria-label="Preview of a ClientScout lead list">
+              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_80px_-32px_hsl(var(--foreground)/0.25)]">
                 <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Your scout board</p>
                     <h2 className="mt-1 font-display text-lg font-semibold">Good-fit opportunities</h2>
                   </div>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-foreground"><span className="size-1.5 rounded-full bg-primary" aria-hidden="true" /> Live scan</span>
+                  <div className="hidden size-16 shrink-0 cursor-grab touch-none active:cursor-grabbing sm:block">
+                    <DiscoveryGlobe />
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-foreground"><span className="size-1.5 rounded-full bg-primary" aria-hidden="true" /> Live scan</span>
                 </div>
                 <div className="flex items-center justify-between px-5 py-3 text-xs text-muted-foreground sm:px-6">
                   <span>Matched to your profile</span><span>Sorted by fit</span>
@@ -138,7 +246,7 @@ export default function Index() {
               </div>
               <div className="grid gap-8 md:grid-cols-3 md:gap-10">
                 {features.map(({ icon: Icon, title, description }) => (
-                  <article key={title} className="border-t-2 border-primary/20 pt-5">
+                  <article key={title} className="feature-beam relative rounded-xl border border-border bg-background/40 p-5">
                     <Icon className="size-5 text-primary" aria-hidden="true" />
                     <h3 className="mt-4 font-display text-lg font-semibold">{title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
@@ -157,12 +265,56 @@ export default function Index() {
           </section>
         </main>
 
-        <footer className="border-t border-border">
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <span className="font-display font-semibold text-foreground">ClientScout</span>
-            <span>© {new Date().getFullYear()} ClientScout. All rights reserved.</span>
+        <footer className="border-t border-border bg-card/50">
+          <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-16">
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+              <div className="max-w-xs">
+                <a href="/" className="inline-flex items-center gap-2.5 font-display text-lg font-semibold text-foreground" aria-label="ClientScout home">
+                  <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Search className="size-4" strokeWidth={1.5} aria-hidden="true" /></span>
+                  ClientScout
+                </a>
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">A clearer path to freelance work that fits your craft, rates, and goals.</p>
+              </div>
+              <div>
+                <h2 className="text-sm font-semibold text-foreground">Product</h2>
+                <div className="mt-4 flex flex-col gap-3 text-sm text-muted-foreground">
+                  <a href="#how-it-works" className="transition-colors hover:text-foreground">How it works</a>
+                  <button type="button" onClick={() => navigate('/pricing')} className="w-fit text-left transition-colors hover:text-foreground">Pricing</button>
+                  <button type="button" onClick={() => navigate('/auth')} className="w-fit text-left transition-colors hover:text-foreground">Get started</button>
+                </div>
+              </div>
+              <div>
+                <h2 className="text-sm font-semibold text-foreground">Resources</h2>
+                <div className="mt-4 flex flex-col gap-3 text-sm text-muted-foreground">
+                  <a href="#how-it-works" className="transition-colors hover:text-foreground">Freelance matching</a>
+                  <button type="button" onClick={() => navigate('/chat')} className="w-fit text-left transition-colors hover:text-foreground">AI assistant</button>
+                  <button type="button" onClick={() => navigate('/auth')} className="w-fit text-left transition-colors hover:text-foreground">Your workspace</button>
+                </div>
+              </div>
+              <div>
+                <h2 className="text-sm font-semibold text-foreground">Legal</h2>
+                <div className="mt-4 flex flex-col gap-3 text-sm text-muted-foreground">
+                  {Object.keys(legalCopy).map((label) => (
+                    <button key={label} type="button" onClick={() => setActiveLegal(label)} className="w-fit text-left transition-colors hover:text-foreground">{label === 'Terms' ? 'Terms of Service' : label === 'Cookies' ? 'Cookie Policy' : `${label} Policy`}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+              <span>© {new Date().getFullYear()} ClientScout. All rights reserved.</span>
+              <ThemeModePill />
+            </div>
           </div>
         </footer>
+
+        <Dialog open={Boolean(activeLegal)} onOpenChange={(open) => { if (!open) setActiveLegal(null); }}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{activeLegal === 'Terms' ? 'Terms of Service' : activeLegal === 'Cookies' ? 'Cookie Policy' : activeLegal === 'Privacy' ? 'Privacy Policy' : 'Security'}</DialogTitle>
+              <DialogDescription className="pt-3 text-left leading-relaxed">{activeLegal ? legalCopy[activeLegal] : ''}</DialogDescription>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
       </div>
     </>
   );
