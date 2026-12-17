@@ -7,7 +7,7 @@ const legalPages = {
   'Privacy Policy': 'ClientScout uses account and profile information to provide lead discovery, matching, and proposal tools. Your information is used to operate and improve the service, and is not sold. You can manage your profile and preferences in Settings. For privacy requests, contact the ClientScout team.',
   'Terms of Service': 'Use ClientScout only for lawful freelance-work discovery. You are responsible for reviewing leads and proposals before acting on them. Availability and match scores are provided as guidance and are not guarantees. Service features may evolve as ClientScout develops.',
   'Cookie Policy': 'ClientScout uses essential browser storage to maintain your session and remember your appearance preference. These technologies support core product functionality. You can clear browser data at any time, though this may sign you out or reset preferences.',
-  'Security Policy': 'ClientScout uses Supabase authentication and access controls to protect account data. Keep your sign-in credentials private, use a unique password, and contact the team promptly if you suspect unauthorized account activity.',
+  Security: 'ClientScout uses Secure authentication and access controls to protect account data. Keep your sign-in credentials private, use a unique password, and contact the team promptly if you suspect unauthorized account activity.',
 } as const;
 
 type LegalPage = keyof typeof legalPages;
@@ -38,9 +38,9 @@ export function LandingFooter() {
               </a>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">A clearer path to freelance work that fits your craft, rates, and goals.</p>
             </div>
-            <FooterColumn title="Product" links={['How it works', 'Pricing', 'Get started']} onLegal={setActivePage} />
-            <FooterColumn title="Resources" links={['Freelance matching', 'AI assistant', 'Your workspace']} onLegal={setActivePage} />
-            <FooterColumn title="Legal" links={['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'Security Policy']} onLegal={setActivePage} />
+            <FooterColumn title="Product" links={['Features', 'Pricing', 'Sign in']} onLegal={setActivePage} />
+            <FooterColumn title="Resources" links={['How it works', 'AI assistant', 'Security']} onLegal={setActivePage} />
+            <FooterColumn title="Legal" links={['Privacy Policy', 'Terms of Service', 'Cookie Policy']} onLegal={setActivePage} />
           </div>
           <div className="mt-10 flex flex-col gap-4 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <span>© {new Date().getFullYear()} ClientScout. All rights reserved.</span>
@@ -63,11 +63,7 @@ export function LandingFooter() {
 function FooterColumn({ title, links, onLegal }: { title: string; links: string[]; onLegal: (page: LegalPage) => void }) {
   const destinations: Record<string, string> = {
     'How it works': '/#how-it-works',
-    Pricing: '/pricing',
-    'Get started': '/auth',
-    'Freelance matching': '/leads',
-    'AI assistant': '/chat',
-    'Your workspace': '/dashboard',
+    'AI assistant': '/#how-it-works',
   };
 
   return (

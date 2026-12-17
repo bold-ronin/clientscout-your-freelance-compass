@@ -142,14 +142,14 @@ export default function Pricing() {
                   </Badge>
                 )}
 
-                {plan.comingSoon && (
-                  <Badge
-                    variant="secondary"
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 border border-border bg-muted px-3 text-muted-foreground"
-                  >
-                    Soon
-                  </Badge>
-                )}
+{plan.comingSoon && (
+  <Badge
+    variant="secondary"
+    className="absolute -top-3 left-1/2 -translate-x-1/2 border border-border bg-muted text-muted-foreground"
+  >
+    Soon
+  </Badge>
+)}
 
                 <div>
                   <CardHeader className="text-center pb-2">
