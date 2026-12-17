@@ -7,7 +7,7 @@ const legalPages = {
   'Privacy Policy': 'ClientScout uses account and profile information to provide lead discovery, matching, and proposal tools. Your information is used to operate and improve the service, and is not sold. You can manage your profile and preferences in Settings. For privacy requests, contact the ClientScout team.',
   'Terms of Service': 'Use ClientScout only for lawful freelance-work discovery. You are responsible for reviewing leads and proposals before acting on them. Availability and match scores are provided as guidance and are not guarantees. Service features may evolve as ClientScout develops.',
   'Cookie Policy': 'ClientScout uses essential browser storage to maintain your session and remember your appearance preference. These technologies support core product functionality. You can clear browser data at any time, though this may sign you out or reset preferences.',
-  Security: 'ClientScout uses Safe authentication and access controls to protect account data. Keep your sign-in credentials private, use a unique password, and contact the team promptly if you suspect unauthorized account activity.',
+  Security: 'ClientScout uses Secure authentication and access controls to protect account data. Keep your sign-in credentials private, use a unique password, and contact the team promptly if you suspect unauthorized account activity.',
 } as const;
 
 type LegalPage = keyof typeof legalPages;
