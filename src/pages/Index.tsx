@@ -3,20 +3,25 @@ import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Check, ChevronRight, Search, ShieldCheck, Sparkles, Target, Zap, Globe2, ArrowUpRight } from 'lucide-react';
 import { GlobalSignalGlobe } from '@/components/GlobalSignalGlobe';
-import { LandingFooter } from '@/components/LandingFooter';
-
-const features = [
-  { icon: Target, title: 'A tighter match', description: 'Surface work that fits your skills, rate, and the kind of clients you want to work with.' },
-  { icon: Sparkles, title: 'A better first draft', description: 'Turn a promising brief into a thoughtful proposal you can make your own.' },
-  { icon: Zap, title: 'Less hunting, more doing', description: 'Keep the opportunities worth your attention together in one focused workspace.' },
-];
+import { ArrowRight, ArrowUpRight, Check, Compass, Search, SlidersHorizontal, Sparkles } from 'lucide-react';
 
 const opportunities = [
-  { initials: 'NW', client: 'Northwind Studio', title: 'Brand identity for a climate tech launch', budget: '$2,400–3,200', score: '94%', source: 'Upwork' },
-  { initials: 'LF', client: 'Loom & Field', title: 'Product designer for a new creator tool', budget: '$85–110 / hr', score: '89%', source: 'Contra' },
-  { initials: 'AR', client: 'Aster Research', title: 'Landing page and conversion system', budget: '$1,800 fixed', score: '86%', source: 'Upwork' },
+  { client: 'Northwind Studio', type: 'Brand identity', detail: 'Climate-tech launch', budget: '$2,400–3,200', score: '94', initials: 'NW' },
+  { client: 'Loom & Field', type: 'Product design', detail: 'Creator platform', budget: '$85–110 / hr', score: '89', initials: 'LF' },
+  { client: 'Aster Research', type: 'Web design', detail: 'Conversion system', budget: '$1,800 fixed', score: '86', initials: 'AR' },
+];
+
+const capabilities = [
+  { number: '01', icon: Search, title: 'Find the right brief', description: 'Bring promising freelance opportunities into one calm, focused place instead of checking one more feed.' },
+  { number: '02', icon: SlidersHorizontal, title: 'Make fit obvious', description: 'See the scope, budget, and match signals at a glance, so you can spend time on work worth pursuing.' },
+  { number: '03', icon: Compass, title: 'Move with intention', description: 'Turn a good lead into a confident first conversation with context that helps you make it your own.' },
+];
+
+const steps = [
+  { title: 'Set your direction', description: 'Share your craft, preferred projects, and working style. Your scout starts with what matters to you.' },
+  { title: 'Review your shortlist', description: 'Relevant briefs surface with the details you need to quickly decide what deserves your attention.' },
+  { title: 'Make the first move', description: 'Open a lead, shape your approach, and get back to doing the work you want to be known for.' },
 ];
 
 export default function Index() {
@@ -35,87 +40,128 @@ export default function Index() {
     <>
       <Helmet>
         <title>ClientScout — Find work that fits</title>
-        <meta name="description" content="Spend less time searching and more time doing your best freelance work. Discover well-matched leads and shape stronger proposals with ClientScout." />
-        <meta name="theme-color" content="#090a0c" />
-        <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'ClientScout', applicationCategory: 'BusinessApplication', operatingSystem: 'Web' })}</script>
+        <meta name="description" content="Find better-fit freelance work with a calmer, more focused way to scout leads and shape proposals." />
+        <meta name="theme-color" content="#f6f5f1" />
       </Helmet>
 
       <div className="min-h-screen overflow-hidden bg-background text-foreground">
-        <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-          <a href="/" className="flex items-center gap-3" aria-label="ClientScout home">
-            <span className="flex size-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 text-primary"><Search size={18} strokeWidth={1.5} aria-hidden="true" /></span>
-            <span className="font-display text-lg font-semibold tracking-tight">ClientScout</span>
+        <header className="sticky top-3 z-30 mx-auto mt-3 flex w-[calc(100%-2rem)] max-w-[1240px] items-center justify-between rounded-full border border-border/80 bg-background/90 px-5 py-3 shadow-[0_8px_28px_hsl(var(--foreground)/0.08)] backdrop-blur-xl sm:px-8">
+          <a href="/" className="flex items-center gap-2.5" aria-label="ClientScout home">
+            <span className="font-sans text-lg font-medium tracking-[-0.04em]">ClientScout</span><span className="font-mono text-[9px] text-muted-foreground">TM</span>
           </a>
-          <nav className="flex items-center gap-2" aria-label="Main navigation">
-            <a href="#how-it-works" className="hidden px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:inline-flex">How it works</a>
-            <Button variant="ghost" onClick={() => navigate('/pricing')}>Pricing</Button>
-            <Button variant="outline" onClick={() => navigate('/auth')}>Sign in</Button>
+          <nav className="hidden items-center gap-9 md:flex" aria-label="Main navigation">
+            <a href="#capabilities" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Features</a>
+            <a href="#how-it-works" className="text-sm text-muted-foreground transition-colors hover:text-foreground">How it works</a>
+            <a href="#opportunities" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Your scout</a>
+            <button onClick={() => navigate('/pricing')} className="text-sm text-muted-foreground transition-colors hover:text-foreground">Pricing</button>
           </nav>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <button onClick={() => navigate('/auth')} className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:block">Sign in</button>
+            <Button className="h-9 rounded-full px-5 text-xs" onClick={() => navigate('/auth')}>Start scouting</Button>
+          </div>
         </header>
 
         <main>
-          <section className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div className="pointer-events-none absolute -left-48 top-4 hidden size-[34rem] rounded-full bg-primary/[0.07] blur-[100px] md:block" aria-hidden="true" />
-            <div className="relative z-10 max-w-2xl motion-safe:animate-[rise-in_.65s_ease-out_both]">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">
-                <span className="size-2 rounded-full bg-primary shadow-[0_0_12px_hsl(var(--primary)/0.8)]" aria-hidden="true" />
-                Your freelance search, with better signal
-              </div>
-              <h1 className="text-balance font-display text-5xl font-semibold leading-[1.06] tracking-[-0.045em] sm:text-6xl lg:text-7xl">Find work that <span className="text-primary">fits.</span></h1>
-              <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">Spend less time scrolling past the wrong projects. Scout relevant freelance leads and start each conversation with a stronger point of view.</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button size="lg" className="h-12 px-6 shadow-[0_8px_28px_hsl(var(--primary)/0.2)]" onClick={() => navigate('/auth')}>Find your next client <ArrowRight className="ml-2 size-4" strokeWidth={1.5} aria-hidden="true" /></Button>
-                <Button size="lg" variant="outline" className="h-12 px-6" onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}>See how it works <ChevronRight className="ml-2 size-4" strokeWidth={1.5} aria-hidden="true" /></Button>
-              </div>
-              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-                <span className="inline-flex items-center gap-2"><Check size={16} strokeWidth={1.5} className="text-primary" aria-hidden="true" /> Made for independent work</span>
-                <span className="inline-flex items-center gap-2"><ShieldCheck size={16} strokeWidth={1.5} className="text-primary" aria-hidden="true" /> Your search stays yours</span>
-              </div>
+          <section className="optimus-grid relative isolate min-h-[760px] overflow-hidden border-b border-border/70 lg:min-h-[760px]">
+            <div className="pointer-events-none absolute -right-24 top-10 z-0 w-[min(78vw,850px)] opacity-80 sm:right-0 sm:top-0 lg:right-[1%] lg:top-[-2%] lg:w-[min(68vw,900px)]" aria-hidden="true">
+              <GlobalSignalGlobe />
             </div>
-
-            <div className="relative mx-auto flex w-full max-w-2xl items-center justify-center lg:justify-end" aria-label="Preview of ClientScout global lead discovery">
-              <div className="pointer-events-none absolute inset-0 rounded-[2rem] bg-primary/[0.04] blur-3xl" aria-hidden="true" />
-              <div className="relative z-10 w-[44%] max-w-[17rem] shrink-0 -mr-10 sm:-mr-12">
-                <GlobalSignalGlobe />
-              </div>
-              <div className="relative z-20 w-[72%] overflow-hidden rounded-2xl border border-border bg-card/95 shadow-[0_30px_90px_-40px_hsl(var(--foreground)/0.5)] backdrop-blur-xl motion-safe:animate-[rise-in_.8s_.12s_ease-out_both]">
-                <div className="flex items-center justify-between border-b border-border px-4 py-4 sm:px-5">
-                  <div><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Your scout board</p><h2 className="mt-1 font-display text-base font-semibold">Good-fit opportunities</h2></div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-2.5 py-1 text-[11px] font-medium"><span className="size-1.5 rounded-full bg-success" aria-hidden="true" /> Live scan</span>
+            <div className="relative z-10 mx-auto flex min-h-[760px] max-w-[1400px] flex-col justify-center px-5 pb-28 pt-24 sm:px-8 lg:min-h-[760px] lg:px-12 lg:pb-32 lg:pt-32">
+              <p className="mb-8 flex items-center gap-3 font-mono text-xs tracking-[0.08em] text-muted-foreground sm:mb-10"><span className="h-px w-8 bg-foreground/40" /> A little less searching. A lot more signal.</p>
+              <h1 className="max-w-[1000px] text-balance font-sans text-[clamp(3.5rem,11vw,10rem)] font-normal leading-[0.84] tracking-[-0.075em]">
+                Better clients.<br />Less <span className="relative inline-block">hunting<span className="absolute -bottom-2 left-0 h-2 w-full bg-foreground/10" /></span>
+              </h1>
+              <div className="mt-10 flex max-w-[780px] flex-col gap-8 sm:mt-12 md:flex-row md:items-end md:justify-between">
+                <p className="max-w-[540px] text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">A thoughtful freelance scout that finds work aligned with your craft, your goals, and the way you want to work.</p>
+                <div className="flex shrink-0 flex-wrap gap-3">
+                  <Button size="lg" className="h-12 rounded-full px-6" onClick={() => navigate('/auth')}>Find your next client <ArrowRight className="ml-2 size-4" aria-hidden="true" /></Button>
+                  <Button size="lg" variant="outline" className="h-12 rounded-full border-border bg-background/70 px-6" onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}>See how it works</Button>
                 </div>
-                <div className="flex items-center justify-between px-4 py-3 text-[11px] text-muted-foreground sm:px-5"><span>Matched to your profile</span><span>Sorted by fit</span></div>
-                <ul className="divide-y divide-border" aria-label="Sample freelance opportunities">
-                  {opportunities.map((item) => (
-                    <li key={item.client} className="flex items-start gap-3 px-4 py-4 transition-colors hover:bg-muted/70 sm:px-5">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-muted text-[11px] font-semibold">{item.initials}</span>
-                      <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-x-2"><p className="truncate text-xs font-medium text-muted-foreground">{item.client}</p><span className="text-muted-foreground/50" aria-hidden="true">·</span><p className="text-xs text-muted-foreground">{item.source}</p></div><p className="mt-1 line-clamp-2 text-sm font-semibold leading-snug">{item.title}</p><p className="mt-1.5 text-xs text-muted-foreground">{item.budget}</p></div>
-                      <span className="shrink-0 rounded-lg border border-primary/20 bg-primary/10 px-2 py-1 text-xs font-semibold text-primary">{item.score}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex items-center justify-between border-t border-border bg-muted/50 px-4 py-3.5 text-xs sm:px-5"><span className="text-muted-foreground">A shortlist, not another feed.</span><span className="inline-flex items-center gap-1 font-medium">Explore <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></span></div>
               </div>
-              <div className="absolute -bottom-5 left-2 z-30 hidden items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs shadow-xl sm:flex"><Globe2 size={15} strokeWidth={1.5} className="text-primary" /><span className="font-medium">Signals from everywhere</span></div>
+              <div className="absolute bottom-0 left-0 right-0 mx-auto grid max-w-[1400px] grid-cols-2 border-t border-border/80 bg-background/60 px-5 py-5 backdrop-blur-sm sm:px-8 md:grid-cols-4 lg:px-12">
+                {['Design', 'Development', 'Writing', 'Strategy'].map((discipline) => <div key={discipline} className="border-r border-border/70 py-2 pl-3 first:pl-0 last:border-r-0 md:pl-6"><span className="block font-sans text-lg tracking-tight sm:text-xl">{discipline}</span><span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">Independent work</span></div>)}
+              </div>
             </div>
           </section>
 
-          <section id="how-it-works" className="border-y border-border bg-card/50">
-            <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-20">
-              <div className="mb-10 max-w-xl"><p className="text-sm font-semibold uppercase tracking-[0.14em] text-primary">A calmer way to find clients</p><h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Useful signal. Your next move.</h2></div>
-              <div className="grid gap-4 md:grid-cols-3">
-                {features.map(({ icon: Icon, title, description }) => (
-                  <article key={title} className="group relative overflow-hidden rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_16px_48px_-32px_hsl(var(--primary)/0.6)]">
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
-                    <span className="flex size-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/[0.08] text-primary"><Icon size={18} strokeWidth={1.5} aria-hidden="true" /></span>
-                    <h3 className="mt-5 font-display text-lg font-semibold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+          <section id="capabilities" className="border-b border-border/70">
+            <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 md:py-32 lg:px-12">
+              <div className="mb-20 max-w-3xl sm:mb-28">
+                <p className="mb-6 flex items-center gap-3 font-mono text-xs tracking-[0.08em] text-muted-foreground"><span className="h-px w-8 bg-foreground/40" /> Capabilities</p>
+                <h2 className="text-balance font-sans text-5xl font-normal leading-[0.98] tracking-[-0.06em] sm:text-7xl">Everything you need.<br /><span className="text-muted-foreground">Nothing you don&apos;t.</span></h2>
+              </div>
+              <div className="border-t border-border/80">
+                {capabilities.map(({ number, icon: Icon, title, description }) => (
+                  <article key={number} className="grid gap-6 border-b border-border/80 py-9 sm:grid-cols-[64px_1fr_64px] sm:items-center sm:py-12">
+                    <p className="font-mono text-xs text-muted-foreground">{number}</p>
+                    <div className="max-w-3xl"><h3 className="font-sans text-3xl font-normal tracking-[-0.045em] sm:text-4xl">{title}</h3><p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">{description}</p></div>
+                    <span className="hidden size-12 items-center justify-center justify-self-end border border-border sm:flex"><Icon size={20} strokeWidth={1.4} aria-hidden="true" /></span>
                   </article>
                 ))}
               </div>
             </div>
           </section>
 
+          <section id="opportunities" className="optimus-grid border-b border-border/70">
+            <div className="mx-auto grid max-w-[1400px] gap-14 px-5 py-24 sm:px-8 md:py-32 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-24 lg:px-12">
+              <div>
+                <p className="mb-6 flex items-center gap-3 font-mono text-xs tracking-[0.08em] text-muted-foreground"><span className="h-px w-8 bg-foreground/40" /> Your scout</p>
+                <h2 className="max-w-xl text-balance font-sans text-5xl font-normal leading-[0.98] tracking-[-0.06em] sm:text-6xl">A shortlist built around you.</h2>
+                <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">See the kind of context that makes a lead worth your time. Your real scout adapts to the work and preferences you set.</p>
+                <Button variant="link" className="mt-5 h-auto p-0 text-foreground" onClick={() => navigate('/auth')}>Build your scout profile <ArrowRight className="ml-2 size-4" aria-hidden="true" /></Button>
+              </div>
+              <div className="overflow-hidden border border-border bg-card/90 shadow-[0_20px_60px_hsl(var(--foreground)/0.06)] backdrop-blur-sm">
+                <div className="flex items-start justify-between border-b border-border px-5 py-5 sm:px-7">
+                  <div><p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">ClientScout / sample board</p><h3 className="mt-2 font-sans text-2xl font-normal tracking-[-0.04em] sm:text-3xl">Good-fit opportunities</h3></div>
+                  <span className="mt-1 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide text-muted-foreground"><span className="size-1.5 rounded-full bg-success" /> Matched</span>
+                </div>
+                <div className="flex justify-between border-b border-border px-5 py-3 font-mono text-[9px] uppercase tracking-[0.1em] text-muted-foreground sm:px-7"><span>Brief / type</span><span>Fit</span></div>
+                <ul aria-label="Illustrative freelance opportunities">
+                  {opportunities.map((item) => (
+                    <li key={item.client} className="grid grid-cols-[40px_1fr_auto] items-start gap-4 border-b border-border px-5 py-5 transition-colors hover:bg-secondary/60 sm:px-7 sm:py-6">
+                      <span className="flex size-10 items-center justify-center border border-border font-mono text-[10px]">{item.initials}</span>
+                      <div className="min-w-0"><div className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground"><span>{item.client}</span><span aria-hidden="true">/</span><span>{item.type}</span></div><p className="mt-1 text-sm font-medium leading-relaxed">{item.detail}</p><p className="mt-1 text-xs text-muted-foreground">{item.budget}</p></div>
+                      <div className="text-right"><span className="font-mono text-lg">{item.score}</span><p className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">fit</p></div>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex items-center justify-between px-5 py-4 sm:px-7"><span className="text-sm text-muted-foreground">A shortlist, not another feed.</span><span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider">Explore <ArrowUpRight size={14} aria-hidden="true" /></span></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="how-it-works" className="border-b border-border/70">
+            <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 md:py-32 lg:px-12">
+              <div className="mb-14 grid gap-8 md:grid-cols-2 md:items-end sm:mb-20">
+                <div><p className="mb-6 flex items-center gap-3 font-mono text-xs tracking-[0.08em] text-muted-foreground"><span className="h-px w-8 bg-foreground/40" /> How it works</p><h2 className="max-w-2xl text-balance font-sans text-5xl font-normal leading-[0.98] tracking-[-0.06em] sm:text-7xl">From searching to doing.</h2></div>
+                <p className="max-w-md text-base leading-relaxed text-muted-foreground md:justify-self-end">A simpler way to make finding your next project feel like part of the work, not a second job.</p>
+              </div>
+              <div className="grid border-l border-t border-border md:grid-cols-3">
+                {steps.map((step, index) => (
+                  <article key={step.title} className="min-h-64 border-b border-r border-border p-6 sm:p-8 lg:min-h-72 lg:p-10">
+                    <p className="font-mono text-xs text-muted-foreground">0{index + 1}</p><h3 className="mt-14 font-sans text-3xl font-normal tracking-[-0.045em]">{step.title}</h3><p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="relative overflow-hidden">
+            <div className="mx-auto grid min-h-[440px] max-w-[1400px] gap-10 px-5 py-24 sm:px-8 md:items-center md:py-32 lg:grid-cols-[1fr_auto] lg:px-12">
+              <div><p className="mb-6 flex items-center gap-3 font-mono text-xs tracking-[0.08em] text-muted-foreground"><span className="h-px w-8 bg-foreground/40" /> Ready when you are</p><h2 className="max-w-3xl text-balance font-sans text-5xl font-normal leading-[0.98] tracking-[-0.06em] sm:text-7xl">Make room for the work you want.</h2><p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">Start with your next search. Stay for a more intentional way to build your freelance practice.</p><Button size="lg" className="mt-8 h-12 rounded-full px-6" onClick={() => navigate('/auth')}>Start scouting <ArrowRight className="ml-2 size-4" aria-hidden="true" /></Button><p className="mt-4 font-mono text-[10px] tracking-[0.08em] text-muted-foreground">Your next chapter starts with one good lead.</p></div>
+              <div className="hidden size-56 items-center justify-center border border-border/80 lg:flex"><Sparkles size={30} strokeWidth={1} aria-hidden="true" /></div>
+            </div>
+          </section>
         </main>
-        <LandingFooter />
+
+        <footer className="border-t border-border/80">
+          <div className="mx-auto grid max-w-[1400px] gap-8 px-5 py-10 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr] lg:px-12">
+            <div><a href="/" className="inline-flex items-center gap-2 font-sans text-lg font-medium tracking-[-0.04em]">ClientScout<span className="font-mono text-[9px] text-muted-foreground">TM</span></a><p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">A clearer path to your next great freelance client.</p></div>
+            <div><p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">Explore</p><div className="mt-4 flex flex-col items-start gap-3 text-sm"><a href="#capabilities" className="text-muted-foreground hover:text-foreground">Features</a><a href="#how-it-works" className="text-muted-foreground hover:text-foreground">How it works</a><button onClick={() => navigate('/pricing')} className="text-muted-foreground hover:text-foreground">Pricing</button></div></div>
+            <div><p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">Your account</p><div className="mt-4 flex flex-col items-start gap-3 text-sm"><button onClick={() => navigate('/auth')} className="text-muted-foreground hover:text-foreground">Sign in</button><button onClick={() => navigate('/auth')} className="text-muted-foreground hover:text-foreground">Get started</button></div></div>
+          </div>
+          <div className="border-t border-border/70"><div className="mx-auto flex max-w-[1400px] flex-col gap-2 px-5 py-5 font-mono text-[9px] uppercase tracking-[0.08em] text-muted-foreground sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12"><span>© {new Date().getFullYear()} ClientScout</span><span>Find work that fits.</span></div></div>
+        </footer>
       </div>
     </>
   );

@@ -14,8 +14,8 @@ export function GlobalSignalGlobe() {
     let pointerOffset = 0;
     let targetOffset = 0;
     const points: Array<{ latitude: number; longitude: number; signal: boolean }> = [];
-    const rows = 15;
-    const columns = 28;
+    const rows = 24;
+    const columns = 48;
 
     for (let row = 1; row < rows; row += 1) {
       const latitude = (Math.PI * row) / rows - Math.PI / 2;
@@ -58,8 +58,8 @@ export function GlobalSignalGlobe() {
         context.beginPath();
         context.arc(x, y, signal ? 1.8 : 1.1, 0, Math.PI * 2);
         context.fillStyle = signal
-          ? `rgba(117, 168, 255, ${Math.max(0.35, depth * pulse)})`
-          : `rgba(172, 189, 216, ${depth * 0.48})`;
+          ? `rgba(35, 32, 29, ${Math.max(0.28, depth * pulse * 0.62)})`
+          : `rgba(75, 70, 65, ${depth * 0.38})`;
         context.fill();
       });
 
@@ -87,11 +87,8 @@ export function GlobalSignalGlobe() {
   }, []);
 
   return (
-    <div className="relative flex aspect-square w-full max-w-[19rem] items-center justify-center" aria-label="Animated globe illustrating global freelance lead discovery" role="img">
-      <div className="absolute inset-4 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
+    <div className="relative flex aspect-square w-full max-w-none items-center justify-center" aria-label="Animated globe illustrating global freelance lead discovery" role="img">
       <canvas ref={canvasRef} className="relative size-full" aria-hidden="true" />
-      <span className="absolute left-[17%] top-[29%] size-2 rounded-full bg-primary shadow-[0_0_16px_hsl(var(--primary)/0.9)] motion-safe:animate-pulse" aria-hidden="true" />
-      <span className="absolute bottom-[25%] right-[18%] size-1.5 rounded-full bg-primary shadow-[0_0_12px_hsl(var(--primary)/0.9)] motion-safe:animate-pulse" aria-hidden="true" />
     </div>
   );
 }
