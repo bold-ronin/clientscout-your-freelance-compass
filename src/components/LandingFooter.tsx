@@ -55,7 +55,7 @@ function FooterColumn({ title, links, onLegal }: { title: string; links: string[
     Pricing: '/pricing',
     'Sign in': '/auth',
     'How it works': '/#how-it-works',
-    'AI assistant: '/#how-it-works',
+    'AI assistant': '/#how-it-works',
   };
 
   return (
