@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ThemeModeSwitcher } from '@/components/ThemeModeSwitcher';
 
@@ -17,6 +17,17 @@ export function LandingFooter() {
 
   return (
     <>
+      <section className="border-y border-border bg-background">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-12 sm:px-8 md:flex-row md:items-center">
+          <div>
+            <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Make room for the work you want.</h2>
+            <p className="mt-2 text-muted-foreground">Start with a better shortlist. Take it from there.</p>
+          </div>
+          <a href="/auth" className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            Get started <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </section>
       <footer className="border-t border-border bg-card/40">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
@@ -25,7 +36,7 @@ export function LandingFooter() {
                 <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Search size={17} strokeWidth={1.5} aria-hidden="true" /></span>
                 <span className="font-display text-lg font-semibold tracking-tight">ClientScout</span>
               </a>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">A clearer path from your next search to your next great client.</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">A clearer path to freelance work that fits your craft, rates, and goals.</p>
             </div>
             <FooterColumn title="Product" links={['Features', 'Pricing', 'Sign in']} onLegal={setActivePage} />
             <FooterColumn title="Resources" links={['How it works', 'AI assistant', 'Security']} onLegal={setActivePage} />
@@ -51,9 +62,6 @@ export function LandingFooter() {
 
 function FooterColumn({ title, links, onLegal }: { title: string; links: string[]; onLegal: (page: LegalPage) => void }) {
   const destinations: Record<string, string> = {
-    Features: '/#how-it-works',
-    Pricing: '/pricing',
-    'Sign in': '/auth',
     'How it works': '/#how-it-works',
     'AI assistant': '/#how-it-works',
   };

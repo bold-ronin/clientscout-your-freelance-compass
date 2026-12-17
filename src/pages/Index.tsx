@@ -55,7 +55,7 @@ export default function Index() {
 
         <main>
           <section className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div className="pointer-events-none absolute -left-48 top-4 size-[34rem] rounded-full bg-primary/[0.07] blur-[100px]" aria-hidden="true" />
+            <div className="pointer-events-none absolute -left-48 top-4 hidden size-[34rem] rounded-full bg-primary/[0.07] blur-[100px] md:block" aria-hidden="true" />
             <div className="relative z-10 max-w-2xl motion-safe:animate-[rise-in_.65s_ease-out_both]">
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">
                 <span className="size-2 rounded-full bg-primary shadow-[0_0_12px_hsl(var(--primary)/0.8)]" aria-hidden="true" />
@@ -114,10 +114,6 @@ export default function Index() {
             </div>
           </section>
 
-          <section className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center md:py-16">
-            <div><h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Make room for the work you want.</h2><p className="mt-2 text-muted-foreground">Start with a better shortlist. Take it from there.</p></div>
-            <Button size="lg" className="h-12 px-6" onClick={() => navigate('/auth')}>Get started <ArrowRight className="ml-2 size-4" strokeWidth={1.5} aria-hidden="true" /></Button>
-          </section>
         </main>
         <LandingFooter />
       </div>
